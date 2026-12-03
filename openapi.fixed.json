@@ -4148,7 +4148,7 @@
           "Brands"
         ],
         "summary": "List Brand User Migration Users",
-        "description": "Lists users for an \u0060in_progress\u0060 migration, ordered by user ID. The default\n\u0060not_started\u0060 filter lists active end users in the source scope without an\nattempt for this migration. Attempted statuses include users that have since\nmoved scope or become inactive. Users ignored for no brand interaction are\nnot listed, including with \u0060status=all\u0060.\n\nFor account-to-brand migrations, the initial list uses recorded brand\ninteractions, without confirming them in Search. A migration attempt confirms\ninteraction; users without it are recorded as ignored and drop off the list.\nBrand-to-account migrations list source users assigned to the brand.\n\nEach entry has \u0060user_id\u0060 and \u0060status\u0060. Attempted entries also include\n\u0060migration_id\u0060, and \u0060migration_action\u0060 when recorded. Failed and conflicted\nentries include \u0060status_info\u0060; conflicted entries also include \u0060matching_users\u0060.\n\n#### Pagination\n\n* Cursor pagination only; default and maximum page size is 100.\n* Use \u0060page[size]\u0060, and either \u0060page[after]\u0060 or \u0060page[before]\u0060, not both cursors.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand and brand user migration enabled for the account. Onboarding into an inactive brand is not allowed;\noffboarding from one is allowed.\n",
+        "description": "Lists users for an \u0060in_progress\u0060 migration, ordered by user ID. The default\n\u0060not_started\u0060 filter lists active end users in the source scope without an\nattempt for this migration. Attempted statuses include users that have since\nmoved scope or become inactive. Users ignored for no brand interaction are\nnot listed, including with \u0060status=all\u0060.\n\nFor account-to-brand migrations, the initial list uses recorded brand\ninteractions, without confirming them in Search. A migration attempt confirms\ninteraction; users without it are recorded as ignored and drop off the list.\nBrand-to-account migrations list source users assigned to the brand.\n\nEach entry has \u0060user_id\u0060 and \u0060status\u0060. Attempted entries also include\n\u0060migration_id\u0060, and \u0060migration_action\u0060 when recorded. Failed entries include\n\u0060status_info\u0060, as do conflicted entries when a reason was recorded; conflicted\nentries also include \u0060matching_users\u0060.\n\n#### Pagination\n\n* Cursor pagination only; default and maximum page size is 100.\n* Use \u0060page[size]\u0060, and either \u0060page[after]\u0060 or \u0060page[before]\u0060, not both cursors.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand and brand user migration enabled for the account. Onboarding into an inactive brand is not allowed;\noffboarding from one is allowed.\n",
         "operationId": "ListBrandUserMigrationUsers",
         "parameters": [
           {
@@ -4229,6 +4229,95 @@
             "type": "string"
           },
           "example": "01J8X4Q3Z9K7M2N5P8R6T0V1WY"
+        }
+      ]
+    },
+    "/api/v2/brands/{brandId}/user_migrations/{migrationId}/users/{userId}": {
+      "get": {
+        "tags": [
+          "Brand User Migrations",
+          "Brands"
+        ],
+        "summary": "Show Brand User Migration User",
+        "description": "Returns where one user stands in the migration. Read-only; no records are\nchanged.\n\n| status             | Meaning\n| ------------------ | -------\n| \u0060not_started\u0060      | An active end user in the source scope, with no attempt yet, while the migration is \u0060in_progress\u0060\n| \u0060in_progress\u0060      | An attempt is running\n| \u0060completed\u0060        | Migrated\n| \u0060failed\u0060           | The attempt failed; retryable while the source user is active\n| \u0060conflicted\u0060       | No single target-scope match could be chosen\n| \u0060ignored\u0060          | The attempt found nothing to migrate\n| \u0060not_in_migration\u0060 | No attempt, and not a user the migration will attempt\n\n\u0060migration_action\u0060 is present for \u0060in_progress\u0060, \u0060completed\u0060, and \u0060failed\u0060.\n\u0060migrated_user\u0060 (its \u0060id\u0060 only) is present for \u0060completed\u0060. \u0060status_info\u0060 is\npresent for \u0060failed\u0060, and for \u0060conflicted\u0060 and \u0060ignored\u0060 when a reason was\nrecorded; \u0060matching_users\u0060 is present for \u0060conflicted\u0060.\n\nAttempted users are read from the migration\u0027s own records, so a user that\nhas since moved scope, been deactivated, or been merged away still answers;\na merged user reports \u0060completed\u0060 with the winner as \u0060migrated_user\u0060.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand and brand user migration enabled for the account.\nUnlike the preview and migrate endpoints, this answers for a migration that\nis no longer \u0060in_progress\u0060, and for an inactive brand.\n",
+        "operationId": "ShowBrandUserMigrationUser",
+        "responses": {
+          "200": {
+            "description": "The user\u0027s status in the migration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandUserMigrationUserStatusResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/BrandUserMigrationUserStatusExample"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The brand, migration, or user was not found in the account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShowBrandUserMigrationUser404Response"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/UserMigrationNotFoundExample"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "users:read"
+            ]
+          },
+          {
+            "oauth2": [
+              "read"
+            ]
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "brandId",
+          "in": "path",
+          "description": "The ID of the brand",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "example": 360002783572
+        },
+        {
+          "name": "migrationId",
+          "in": "path",
+          "description": "ULID of the parent brand user migration",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "01J8X4Q3Z9K7M2N5P8R6T0V1WY"
+        },
+        {
+          "name": "userId",
+          "in": "path",
+          "description": "The id of the user",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "example": 35436
         }
       ]
     },
@@ -43602,6 +43691,17 @@
         },
         "description": "The standard User JSON returned by the caller\u0027s normal user presenter\n(AgentPresenter for admin callers), not a minimal migration-specific user.\nCommon attributes are listed here; the full response also includes standard\nUser fields according to caller permissions and account configuration. See\nthe [Users JSON format](/api-reference/ticketing/users/users/#json-format).\nSynthetic migration examples show selected-field excerpts, not full captures.\nA user without an email address can have a null email value.\n"
       },
+      "BrandUserMigrationUserStatusResponse": {
+        "required": [
+          "user_migration"
+        ],
+        "type": "object",
+        "properties": {
+          "user_migration": {
+            "$ref": "#/components/schemas/BrandUserMigrationUserStatusResponseUserMigration"
+          }
+        }
+      },
       "BrandUserMigrationUsersResponse": {
         "required": [
           "remaining_users"
@@ -68511,6 +68611,40 @@
           }
         }
       },
+      "BrandUserMigrationUserStatusResponseUserMigration": {
+        "required": [
+          "user_id",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "matching_users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrandUserMigrationUserStatusResponseUserMigrationMatchingUsersItem"
+            },
+            "description": "Present only for conflicted users; may be empty"
+          },
+          "migrated_user": {
+            "$ref": "#/components/schemas/BrandUserMigrationUserStatusResponseUserMigrationMigratedUser"
+          },
+          "migration_action": {
+            "$ref": "#/components/schemas/BrandUserMigrationUserStatusResponseUserMigrationMigrationAction"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BrandUserMigrationUserStatusResponseUserMigrationStatus"
+          },
+          "status_info": {
+            "type": "string",
+            "description": "Present for failed users, and for conflicted and ignored users when a\nreason was recorded. Failed users carry a stable failure code such as\n\u0060user_tickets_exceeded\u0060 or \u0060unexpected_error\u0060. Conflicted users carry\nthe reason, such as \u0060multiple_target_matches\u0060. Ignored users carry the\nreason, such as \u0060no_brand_interaction\u0060.\n"
+          },
+          "user_id": {
+            "type": "integer",
+            "description": "ID of the source user",
+            "format": "int64"
+          }
+        }
+      },
       "BulkCreateGroupMembershipsRequestGroupMembershipsItem": {
         "required": [
           "user_id",
@@ -71616,8 +71750,7 @@
           },
           "status_info": {
             "type": "string",
-            "description": "Present for failed and conflicted entries. Failed entries contain a\nstable failure code such as \u0060user_tickets_exceeded\u0060 or\n\u0060unexpected_error\u0060. Conflicted entries contain the stored reason\nsuch as \u0060multiple_target_matches\u0060, or null if unavailable.\n",
-            "nullable": true
+            "description": "Present for failed entries, and for conflicted entries when a\nreason was recorded. Failed entries contain a stable failure code\nsuch as \u0060user_tickets_exceeded\u0060 or \u0060unexpected_error\u0060. Conflicted\nentries contain the stored reason such as \u0060multiple_target_matches\u0060.\n"
           },
           "user_id": {
             "type": "integer",
@@ -72251,6 +72384,32 @@
             }
           }
         }
+      },
+      "BrandUserMigrationUserStatusResponseUserMigrationMatchingUsersItem": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "BrandUserMigrationUserStatusResponseUserMigrationMigratedUser": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "ID of the migrated user; the merge winner for a merge",
+            "format": "int64"
+          }
+        },
+        "description": "Present only for completed users"
       },
       "DefinitionsResponseDefinitionsConditionsAllItem": {
         "type": "object",
@@ -73534,6 +73693,20 @@
           },
           "details": {
             "$ref": "#/components/schemas/CreateBrandUserMigration422ResponseDetails"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "ShowBrandUserMigrationUser404Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
           },
           "error": {
             "type": "string"
@@ -80152,6 +80325,84 @@
             {
               "value": "brand",
               "name": "Brand"
+            }
+          ]
+        }
+      },
+      "BrandUserMigrationUserStatusResponseUserMigrationMigrationAction": {
+        "enum": [
+          "update",
+          "clone",
+          "merge",
+          "move_references"
+        ],
+        "type": "string",
+        "description": "Present for in_progress, completed, and failed users",
+        "x-ms-enum": {
+          "name": "BrandUserMigrationUserStatusResponseUserMigrationMigrationAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "update",
+              "name": "Update"
+            },
+            {
+              "value": "clone",
+              "name": "Clone"
+            },
+            {
+              "value": "merge",
+              "name": "Merge"
+            },
+            {
+              "value": "move_references",
+              "name": "MoveReferences"
+            }
+          ]
+        }
+      },
+      "BrandUserMigrationUserStatusResponseUserMigrationStatus": {
+        "enum": [
+          "not_started",
+          "in_progress",
+          "completed",
+          "failed",
+          "conflicted",
+          "ignored",
+          "not_in_migration"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BrandUserMigrationUserStatusResponseUserMigrationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "not_started",
+              "name": "NotStarted"
+            },
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "conflicted",
+              "name": "Conflicted"
+            },
+            {
+              "value": "ignored",
+              "name": "Ignored"
+            },
+            {
+              "value": "not_in_migration",
+              "name": "NotInMigration"
             }
           ]
         }
@@ -91923,6 +92174,18 @@
             ]
           },
           "error": "RecordInvalid"
+        }
+      },
+      "BrandUserMigrationUserStatusExample": {
+        "value": {
+          "user_migration": {
+            "migrated_user": {
+              "id": 201
+            },
+            "migration_action": "merge",
+            "status": "completed",
+            "user_id": 101
+          }
         }
       },
       "BrandUserMigrationUsersExample": {
@@ -107438,7 +107701,8 @@
         "audit-logs",
         "delete-pii",
         "security-email",
-        "email-notifications"
+        "email-notifications",
+        "maximum-session-duration-agent"
       ],
       "type": "string",
       "description": "The code of a security setting that can be acknowledged",
@@ -107565,6 +107829,10 @@
           {
             "value": "email-notifications",
             "name": "EmailNotifications"
+          },
+          {
+            "value": "maximum-session-duration-agent",
+            "name": "MaximumSessionDurationAgent"
           }
         ]
       }

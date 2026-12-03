@@ -59,7 +59,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>The status property</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Models.BrandUserMigrationUsersResponseAllOf2RemainingUsersItemStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Zendesk.OpenApiClient.Models.BrandUserMigrationUsersResponseAllOf2RemainingUsersItemStatus? _explicitNullValueStatus = default!;
-        /// <summary>Present for failed and conflicted entries. Failed entries contain astable failure code such as `user_tickets_exceeded` or`unexpected_error`. Conflicted entries contain the stored reasonsuch as `multiple_target_matches`, or null if unavailable.</summary>
+        /// <summary>Present for failed entries, and for conflicted entries when areason was recorded. Failed entries contain a stable failure codesuch as `user_tickets_exceeded` or `unexpected_error`. Conflictedentries contain the stored reason such as `multiple_target_matches`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StatusInfo { get => _explicitNullValueStatusInfo; set { _explicitNullValueStatusInfo = value; AdditionalData?.Remove("status_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_info"); else _explicitNullProperties?.Remove("status_info"); } }
