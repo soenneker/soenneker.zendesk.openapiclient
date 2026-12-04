@@ -19,6 +19,10 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         #pragma warning disable CS1591
         SlackOrigination,
         #pragma warning restore CS1591
+        [EnumMember(Value = "EMAIL_ORIGINATION")]
+        #pragma warning disable CS1591
+        EmailOrigination,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ACTION_FLOW_ORIGINATION")]
         #pragma warning disable CS1591
         ActionFlowOrigination,

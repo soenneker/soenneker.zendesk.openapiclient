@@ -22,7 +22,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Aut
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutocompleteRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/records/autocomplete{?assignee_id*,field_id*,filter%5Bdynamic_values%5D*,name*,organization_id*,page%5Bafter%5D*,page%5Bbefore%5D*,page%5Bsize%5D*,requester_id*,source*}", pathParameters)
+        public AutocompleteRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/records/autocomplete{?assignee_id*,field_id*,filter%5Bdynamic_values%5D*,name*,organization_id*,page%5Bafter%5D*,page%5Bbefore%5D*,page%5Bsize%5D*,requester_id*,source*,ticket_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Aut
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutocompleteRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/records/autocomplete{?assignee_id*,field_id*,filter%5Bdynamic_values%5D*,name*,organization_id*,page%5Bafter%5D*,page%5Bbefore%5D*,page%5Bsize%5D*,requester_id*,source*}", rawUrl)
+        public AutocompleteRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/records/autocomplete{?assignee_id*,field_id*,filter%5Bdynamic_values%5D*,name*,organization_id*,page%5Bafter%5D*,page%5Bbefore%5D*,page%5Bsize%5D*,requester_id*,source*,ticket_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -156,6 +156,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Aut
 #else
             [QueryParameter("source")]
             public string Source { get; set; }
+#endif
+            /// <summary>The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.Used to resolve ticket values in dynamic filters. For use with `field_id` and `source`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("ticket_id")]
+            public string? TicketId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("ticket_id")]
+            public string TicketId { get; set; }
 #endif
         }
     }

@@ -22,7 +22,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Autocomplete
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutocompleteRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/users/autocomplete{?brand_id*,field_id*,filter*,include*,name*,per_page*,phone*,source*}", pathParameters)
+        public AutocompleteRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/users/autocomplete{?assignee_id*,brand_id*,field_id*,filter*,filter%5Bdynamic_values%5D*,include*,name*,organization_id*,per_page*,phone*,requester_id*,source*,ticket_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Autocomplete
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutocompleteRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/users/autocomplete{?brand_id*,field_id*,filter*,include*,name*,per_page*,phone*,source*}", rawUrl)
+        public AutocompleteRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/users/autocomplete{?assignee_id*,brand_id*,field_id*,filter*,filter%5Bdynamic_values%5D*,include*,name*,organization_id*,per_page*,phone*,requester_id*,source*,ticket_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -143,6 +143,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Autocomplete
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AutocompleteRequestBuilderGetQueryParameters 
         {
+            /// <summary>The id of the selected ticket assignee. Used to resolve the assignee in dynamic filters.For use with `field_id` and `source`.</summary>
+            [QueryParameter("assignee_id")]
+            public long? AssigneeId { get; set; }
             /// <summary>When brand separation is enabled, scopes the autocomplete results to usersbelonging to the specified brand. Only applicable when the account has brand separation enabled.Accepted values:* &quot;all&quot; — search all users across all brands (no brand filtering applied).* 0 — restrict the autocomplete results to account-scoped (brand-less) users only.* A numeric brand id — if the brand has user separation enabled, autocomplete  returns only end users belonging to that brand. Agents and admins are not included  in the results when filtering by a specific brand. If the brand does not have user  separation enabled, the request falls back to account scope (0).If `brand_id` is omitted, the account&apos;s `brand_user_separation_scope_query_default`[brand setting](/api-reference/ticketing/account-configuration/account_settings/#brands)decides the scope. If it&apos;s set to `&quot;error&quot;`, the request is rejected with `400 Bad Request`.Agent Workspace, other signed-in Zendesk sessions and internal Zendesk requests always use `all`. The resolvedscope is returned in the `X-Zendesk-Brand-Id-Scope-Resolved` response header.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -166,6 +169,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Autocomplete
             /// <summary>Filter to apply to autocomplete results.</summary>
             [QueryParameter("filter")]
             public global::Soenneker.Zendesk.OpenApiClient.Models.AutocompleteUsersFilterParameter? Filter { get; set; }
+            /// <summary>Provided values to be used with [dynamic filters](/api-reference/ticketing/lookup_relationships/lookup_relationships/#using-dynamic-filters).For use with `field_id` and `source`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("filter%5Bdynamic_values%5D")]
+            public string? FilterdynamicValues { get; set; }
+#nullable restore
+#else
+            [QueryParameter("filter%5Bdynamic_values%5D")]
+            public string FilterdynamicValues { get; set; }
+#endif
             /// <summary>Sideloads to include in the response. Accepts a comma-separated list of values.See [Sideloading](/documentation/api-basics/working-with-data/side_loading/#supported-endpoints).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -186,6 +199,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Autocomplete
             [QueryParameter("name")]
             public string Name { get; set; }
 #endif
+            /// <summary>The id of the organization the requester belongs to. Used to resolve the organization in dynamic filters.For use with `field_id` and `source`.</summary>
+            [QueryParameter("organization_id")]
+            public long? OrganizationId { get; set; }
             /// <summary>Number of results to return.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
@@ -199,6 +215,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Autocomplete
             [QueryParameter("phone")]
             public string Phone { get; set; }
 #endif
+            /// <summary>The id of the ticket requester. Used to resolve the requester in dynamic filters.For use with `field_id` and `source`.</summary>
+            [QueryParameter("requester_id")]
+            public long? RequesterId { get; set; }
             /// <summary>If a `field_id` is provided, this specifies the type of the field.For example, if the field is on a &quot;zen:user&quot;, it references a field on a user</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -208,6 +227,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Autocomplete
 #else
             [QueryParameter("source")]
             public string Source { get; set; }
+#endif
+            /// <summary>The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.Used to resolve ticket values in dynamic filters. For use with `field_id` and `source`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("ticket_id")]
+            public string? TicketId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("ticket_id")]
+            public string TicketId { get; set; }
 #endif
         }
         /// <summary>

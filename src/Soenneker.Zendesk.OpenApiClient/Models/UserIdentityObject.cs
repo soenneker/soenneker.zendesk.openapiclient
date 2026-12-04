@@ -41,6 +41,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #endif
         /// <summary>Automatically assigned on creation</summary>
         public long? Id { get; private set; }
+        /// <summary>Email identity type only. Indicates whether the email address mixes characters from more than one Unicode script, for example a Greek omicron in an otherwise Latin domain (UTS #39 §5.1). Advisory only. The identity remains deliverable and email is still sent. Only returned to non-end-user callers on accounts with the feature enabled.</summary>
+        public bool? MixedScript { get; private set; }
         /// <summary>Indicates whether the email identity is &quot;owned&quot; or &quot;shared&quot;. Only returned to non-end-user callers. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Models.UserIdentityObjectOwnership? Ownership { get; private set; }
         /// <summary>If the identity is the primary identity. *Writable only when creating, not when updating. Use the [Make Identity Primary](#make-identity-primary) endpoint instead</summary>
@@ -102,12 +104,13 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "brand_id", n => { BrandId = n.GetLongValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "deliverable_state", n => { DeliverableState = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
+                { "mixed_script", n => { MixedScript = n.GetBoolValue(); } },
                 { "ownership", n => { Ownership = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.UserIdentityObjectOwnership>(); } },
                 { "primary", n => { Primary = n.GetBoolValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.UserIdentityObjectType>(); } },

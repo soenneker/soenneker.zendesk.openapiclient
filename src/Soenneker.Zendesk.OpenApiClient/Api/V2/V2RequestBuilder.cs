@@ -31,6 +31,7 @@ using Soenneker.Zendesk.OpenApiClient.Api.V2.Deleted_tickets;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Deleted_users;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Deletion_schedules;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Dynamic_content;
+using Soenneker.Zendesk.OpenApiClient.Api.V2.Email_notification_templates;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Email_notifications;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.End_users;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Group_memberships;
@@ -80,6 +81,8 @@ using Soenneker.Zendesk.OpenApiClient.Api.V2.Ticket_form_statuses;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Ticket_forms;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Ticket_metrics;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Tickets;
+using Soenneker.Zendesk.OpenApiClient.Api.V2.Time_zones;
+using Soenneker.Zendesk.OpenApiClient.Api.V2.Time_zonesJson;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Trigger_categories;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Triggers;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Uploads;
@@ -244,6 +247,11 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Dynamic_content.Dynamic_contentRequestBuilder Dynamic_content
         {
             get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Dynamic_content.Dynamic_contentRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The email_notification_templates property</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Email_notification_templates.Email_notification_templatesRequestBuilder Email_notification_templates
+        {
+            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Email_notification_templates.Email_notification_templatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The email_notifications property</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Email_notifications.Email_notificationsRequestBuilder Email_notifications
@@ -484,6 +492,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Tickets.TicketsRequestBuilder Tickets
         {
             get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Tickets.TicketsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The time_zones property</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Time_zones.Time_zonesRequestBuilder Time_zones
+        {
+            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Time_zones.Time_zonesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The time_zonesJson property</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Time_zonesJson.Time_zonesJsonRequestBuilder Time_zonesJson
+        {
+            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Time_zonesJson.Time_zonesJsonRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The trigger_categories property</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Trigger_categories.Trigger_categoriesRequestBuilder Trigger_categories

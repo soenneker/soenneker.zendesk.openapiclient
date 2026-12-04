@@ -8474,6 +8474,9 @@
               "format": "int64"
             },
             "example": 5633330889598
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteTicketIdFragment"
           }
         ],
         "responses": {
@@ -11570,6 +11573,731 @@
           {
             "oauth2": [
               "dynamic_content:read"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/email_notification_templates": {
+      "get": {
+        "tags": [
+          "Email Notification Templates"
+        ],
+        "summary": "List Email Notification Templates",
+        "description": "Lists the account\u0027s email notification templates.\n\nThe unsaved default template, id \u00600\u0060, is included on the first page unless a saved template is already the default. Filtering by brand still includes that unsaved default when no saved default exists. When a saved default exists, it is omitted from a brand filter that does not match it, and id \u00600\u0060 is not added.\n\nSaved templates are ordered by \u0060created_at\u0060 descending unless \u0060sort\u0060 says otherwise. Pages contain up to 100 saved templates. The unsaved default is not part of the cursor page, so the first page can contain one more record than \u0060page[size]\u0060. Later pages omit it.\n\n\u0060meta\u0060 and \u0060links\u0060 are included when the request sends \u0060page[size]\u0060, \u0060page[after]\u0060, or \u0060page[before]\u0060.\n\n#### Pagination\n\nCursor pagination only. \u0060page[after]\u0060 and \u0060page[before]\u0060 cannot be used together. \u0060page[size]\u0060 must be from 1 to 100.\n\n#### Sorting\n\n\u0060created_at\u0060, \u0060-created_at\u0060 (default), \u0060updated_at\u0060, or \u0060-updated_at\u0060. Any other value uses the default order.\n\n#### Allowed For\n\n* Admins\n\nRequires the \u0022read\u0022 OAuth scope.\n\nReturns 404 when the email AI agents feature is not available.\n",
+        "operationId": "ListEmailNotificationTemplates",
+        "parameters": [
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Limits the saved templates to those assigned to the given brands.",
+            "style": "deepObject",
+            "explode": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "brand_ids": {
+                  "type": "string",
+                  "description": "Comma-separated active brand ids.",
+                  "example": "123456,654321"
+                }
+              }
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort field. Prefix with \u0060-\u0060 for descending order.\nSupported values are \u0060created_at\u0060, \u0060-created_at\u0060, \u0060updated_at\u0060, and \u0060-updated_at\u0060.\n",
+            "schema": {
+              "$ref": "#/components/schemas/ListEmailNotificationTemplatesSortParameter"
+            },
+            "example": "-created_at"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Cursor pagination parameters.\n\n* \u0060page[size]\u0060 \u2014 number of saved templates per page, from 1 to 100\n* \u0060page[after]\u0060 \u2014 cursor from a previous \u0060meta.after_cursor\u0060\n* \u0060page[before]\u0060 \u2014 cursor from a previous \u0060meta.before_cursor\u0060\n",
+            "style": "deepObject",
+            "explode": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "after": {
+                  "type": "string",
+                  "description": "Cursor for the next page",
+                  "example": "eyJvIjoiLWNyZWF0ZWRfYXQsaWQiLCJ2IjoiYVFFIn0="
+                },
+                "before": {
+                  "type": "string",
+                  "description": "Cursor for the previous page",
+                  "example": "eyJvIjoiLWNyZWF0ZWRfYXQsaWQiLCJ2IjoiYVFFIn0="
+                },
+                "size": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "type": "integer",
+                  "description": "Number of saved templates per page",
+                  "example": 100
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The email notification templates for this page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplatesResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplatesResponseExample"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "\u0060page[after]\u0060 and \u0060page[before]\u0060 were both sent, or \u0060page[size]\u0060 is outside 1 to 100.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRequestError"
+                },
+                "examples": {
+                  "bothCursors": {
+                    "summary": "Both cursors were sent",
+                    "value": {
+                      "description": "Pass either \u0060page[after]\u0060 or \u0060page[before]\u0060, not both",
+                      "error": "InvalidPaginationParameter"
+                    }
+                  },
+                  "default": {
+                    "summary": "Invalid page size",
+                    "value": {
+                      "description": "page[size] must be between 1 and 100",
+                      "error": "InvalidPaginationParameter"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The email AI agents feature is not available.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundError"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateNotFoundErrorExample"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Email Notification Templates"
+        ],
+        "summary": "Create Email Notification Template",
+        "description": "Creates an email notification template.\n\n\u0060template_name\u0060, \u0060subject\u0060, and \u0060body\u0060 are required. \u0060brand_ids\u0060 is optional. Each id must be an active brand on the account, and a brand can belong to only one template.\n\n#### reassign_brands\n\nOptional query parameter, separate from the \u0060email_notification_template\u0060 object. Send \u0060reassign_brands=true\u0060 to move brands.\n\nWhen true, each brand in \u0060brand_ids\u0060 that already belongs to another template is removed from that template and assigned to this one. Brands on the source template that are not in \u0060brand_ids\u0060 stay assigned to it.\n\nWhen false or omitted, a brand that already belongs to another template is rejected.\n\nMissing, inactive, and deleted brands are rejected either way.\n\nAn account can store 50 templates. The subject is limited to 255 characters and the body to 5000 characters.\n\n#### Allowed For\n\n* Admins\n\nRequires the \u0022write\u0022 OAuth scope.\n\n#### Rate limit\n\n40 write requests per minute for each account. A limited request returns 429 and a \u0060Retry-After\u0060 header.\n\nReturns 404 when the email AI agents feature is not available.\n",
+        "operationId": "CreateEmailNotificationTemplate",
+        "parameters": [
+          {
+            "name": "reassign_brands",
+            "in": "query",
+            "description": "When true, brands in \u0060brand_ids\u0060 that already belong to another template are moved onto this template.\nWhen false or omitted, those brands are rejected.\nMissing, inactive, and deleted brands are rejected either way.\n",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailNotificationTemplateCreateRequest"
+              },
+              "examples": {
+                "default": {
+                  "$ref": "#/components/examples/EmailNotificationTemplateCreateRequestExample"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The template was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateCreateResponseExample"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The email AI agents feature is not available.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundError"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateNotFoundErrorExample"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The template is invalid, a brand id does not exist or is inactive, a brand is already assigned to another template, or the account already has 50 templates.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRecordInvalidError"
+                },
+                "examples": {
+                  "brandAlreadyAssigned": {
+                    "summary": "Brand already assigned",
+                    "value": {
+                      "description": "Record validation errors",
+                      "details": {
+                        "brand_ids": [
+                          "One or more brands are already assigned to another email notification template."
+                        ]
+                      },
+                      "error": "RecordInvalid"
+                    }
+                  },
+                  "default": {
+                    "summary": "Subject is too long",
+                    "value": {
+                      "description": "Record validation errors",
+                      "details": {
+                        "base": [
+                          "Invalid subject. Subject must not exceed 255 characters."
+                        ]
+                      },
+                      "error": "RecordInvalid"
+                    }
+                  },
+                  "invalidBrand": {
+                    "summary": "Brand is missing or inactive",
+                    "value": {
+                      "description": "Record validation errors",
+                      "details": {
+                        "brand_ids": [
+                          "One or more brands are invalid or do not exist."
+                        ]
+                      },
+                      "error": "RecordInvalid"
+                    }
+                  },
+                  "recordLimit": {
+                    "summary": "Account template limit reached",
+                    "value": {
+                      "description": "Record validation errors",
+                      "details": {
+                        "base": [
+                          "You cannot create more than 50 Email Template records"
+                        ]
+                      },
+                      "error": "RecordInvalid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account exceeded 40 write requests in a minute",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying the request",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRequestError"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "description": "Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded",
+                      "error": "TooManyRequests"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The template was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateCreateResponseExample"
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "write"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/email_notification_templates/{emailNotificationTemplateId}": {
+      "get": {
+        "tags": [
+          "Email Notification Templates"
+        ],
+        "summary": "Show Email Notification Template",
+        "description": "Returns one email notification template.\n\n#### Allowed For\n\n* Admins\n\nRequires the \u0022read\u0022 OAuth scope.\n\nA missing id returns 404 with an empty body. When the email AI agents feature is not available, the response includes an error object.\n",
+        "operationId": "ShowEmailNotificationTemplate",
+        "responses": {
+          "200": {
+            "description": "The email notification template",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateResponseExample"
+                  },
+                  "unsavedDefault": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateDefaultResponseExample"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The template does not exist, or the email AI agents feature is not available.\n\nA missing id has an empty body. When the feature is not available, the response includes an error object.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundError"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateNotFoundErrorExample"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "read"
+            ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Email Notification Templates"
+        ],
+        "summary": "Update Email Notification Template",
+        "description": "Updates an email notification template. Omitted \u0060template_name\u0060, \u0060subject\u0060, and \u0060body\u0060 values stay as they are.\n\nOmit \u0060brand_ids\u0060 to keep the current brand assignments. Send an empty array or null to remove every brand.\n\n#### reassign_brands\n\nOptional query parameter, separate from the \u0060email_notification_template\u0060 object. Send \u0060reassign_brands=true\u0060 to move brands.\n\nWhen true, each brand in \u0060brand_ids\u0060 that already belongs to another template is removed from that template and assigned to this one. Brands on the source template that are not in \u0060brand_ids\u0060 stay assigned to it.\n\nWhen false or omitted, a brand that already belongs to another template is rejected.\n\nMissing, inactive, and deleted brands are rejected either way.\n\nUpdating id \u00600\u0060 creates the account default when none has been saved, or updates the saved default. That request ignores \u0060brand_ids\u0060 and \u0060reassign_brands\u0060. The response is the saved template, with \u0060default\u0060 true and an id.\n\n#### Allowed For\n\n* Admins\n\nRequires the \u0022write\u0022 OAuth scope.\n\n#### Rate limit\n\n40 write requests per minute for each account. A limited request returns 429 and a \u0060Retry-After\u0060 header.\n",
+        "operationId": "UpdateEmailNotificationTemplate",
+        "parameters": [
+          {
+            "name": "reassign_brands",
+            "in": "query",
+            "description": "When true, brands in \u0060brand_ids\u0060 that already belong to another template are moved onto this template.\nWhen false or omitted, those brands are rejected.\nMissing, inactive, and deleted brands are rejected either way.\nIgnored when the id is \u00600\u0060.\n",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailNotificationTemplateUpdateRequest"
+              },
+              "examples": {
+                "default": {
+                  "$ref": "#/components/examples/EmailNotificationTemplateUpdateRequestExample"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated email notification template",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateUpdateResponseExample"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The template does not exist, or the email AI agents feature is not available.\n\nA missing id has an empty body. When the feature is not available, the response includes an error object.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundError"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateNotFoundErrorExample"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The template is invalid, a brand id does not exist or is inactive, or a brand is already assigned to another template.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRecordInvalidError"
+                },
+                "examples": {
+                  "brandAlreadyAssigned": {
+                    "summary": "Brand already assigned",
+                    "value": {
+                      "description": "Record validation errors",
+                      "details": {
+                        "brand_ids": [
+                          "One or more brands are already assigned to another email notification template."
+                        ]
+                      },
+                      "error": "RecordInvalid"
+                    }
+                  },
+                  "default": {
+                    "summary": "Subject is too long",
+                    "value": {
+                      "description": "Record validation errors",
+                      "details": {
+                        "base": [
+                          "Invalid subject. Subject must not exceed 255 characters."
+                        ]
+                      },
+                      "error": "RecordInvalid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account exceeded 40 write requests in a minute",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying the request",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRequestError"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "description": "Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded",
+                      "error": "TooManyRequests"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "write"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Email Notification Templates"
+        ],
+        "summary": "Delete Email Notification Template",
+        "description": "Deletes an email notification template and its brand assignments.\n\nId \u00600\u0060 cannot be deleted. After the default has been saved, delete that saved template with its id. The account then falls back to the built-in default.\n\n#### Allowed For\n\n* Admins\n\nRequires the \u0022write\u0022 OAuth scope.\n\n#### Rate limit\n\n40 write requests per minute for each account. A limited request returns 429 and a \u0060Retry-After\u0060 header.\n",
+        "operationId": "DeleteEmailNotificationTemplate",
+        "responses": {
+          "204": {
+            "description": "The template was deleted"
+          },
+          "404": {
+            "description": "The template does not exist, or the email AI agents feature is not available.\n\nA missing id has an empty body. When the feature is not available, the response includes an error object.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundError"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateNotFoundErrorExample"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Id \u00600\u0060, the default template, cannot be deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRequestError"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "description": "The default email notification template cannot be deleted",
+                      "error": "InvalidRequest"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The account exceeded 40 write requests in a minute",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying the request",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRequestError"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "description": "Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded",
+                      "error": "TooManyRequests"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "write"
+            ]
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "emailNotificationTemplateId",
+          "in": "path",
+          "description": "The template id. Use \u00600\u0060 for the account default.\n\nBefore the default is saved, \u00600\u0060 returns the built-in template and the response id is \u00600\u0060.\nAfter it is saved, \u00600\u0060 still addresses that template and the response id is the saved template\u0027s id.\n",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "01HQ6Z3DE28F34XBFCYH0SRM94"
+        }
+      ]
+    },
+    "/api/v2/email_notification_templates/show_many": {
+      "get": {
+        "tags": [
+          "Email Notification Templates"
+        ],
+        "summary": "Show Many Email Notification Templates",
+        "description": "Returns saved email notification templates by id or by brand id.\n\nSend \u0060ids\u0060 or \u0060brand_ids\u0060. When both are present, \u0060ids\u0060 is used. This endpoint does not add the unsaved default template.\n\n#### Pagination\n\nCursor pagination only. \u0060page[after]\u0060 and \u0060page[before]\u0060 cannot be used together. \u0060page[size]\u0060 must be from 1 to 100. Saved templates are ordered by \u0060created_at\u0060 descending unless \u0060sort\u0060 says otherwise.\n\n\u0060meta\u0060 and \u0060links\u0060 are included when the request sends \u0060page[size]\u0060, \u0060page[after]\u0060, or \u0060page[before]\u0060.\n\n#### Allowed For\n\n* Admins\n\nRequires the \u0022read\u0022 OAuth scope.\n\nReturns 404 when the email AI agents feature is not available.\n",
+        "operationId": "ShowManyEmailNotificationTemplates",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "description": "Comma-separated template ids. Required when \u0060brand_ids\u0060 is omitted. Takes precedence when both are sent.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "01HQ6Z3DE28F34XBFCYH0SRM95,01HY1GPZVDQAQK3CKWD3MFPX7Z"
+          },
+          {
+            "name": "brand_ids",
+            "in": "query",
+            "description": "Comma-separated brand ids. Required when \u0060ids\u0060 is omitted.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "123456,654321"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort field. Prefix with \u0060-\u0060 for descending order.\nSupported values are \u0060created_at\u0060, \u0060-created_at\u0060, \u0060updated_at\u0060, and \u0060-updated_at\u0060.\n",
+            "schema": {
+              "$ref": "#/components/schemas/ShowManyEmailNotificationTemplatesSortParameter"
+            },
+            "example": "-created_at"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Cursor pagination parameters.\n\n* \u0060page[size]\u0060 \u2014 number of templates per page, from 1 to 100\n* \u0060page[after]\u0060 \u2014 cursor from a previous \u0060meta.after_cursor\u0060\n* \u0060page[before]\u0060 \u2014 cursor from a previous \u0060meta.before_cursor\u0060\n",
+            "style": "deepObject",
+            "explode": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "after": {
+                  "type": "string",
+                  "description": "Cursor for the next page"
+                },
+                "before": {
+                  "type": "string",
+                  "description": "Cursor for the previous page"
+                },
+                "size": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "type": "integer",
+                  "description": "Number of templates per page",
+                  "example": 100
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested email notification templates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplatesResponse"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplatesShowManyResponseExample"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "\u0060ids\u0060 and \u0060brand_ids\u0060 were both omitted, \u0060page[after]\u0060 and \u0060page[before]\u0060 were both sent, or \u0060page[size]\u0060 is outside 1 to 100.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateRequestError"
+                },
+                "examples": {
+                  "bothCursors": {
+                    "summary": "Both cursors were sent",
+                    "value": {
+                      "description": "Pass either \u0060page[after]\u0060 or \u0060page[before]\u0060, not both",
+                      "error": "InvalidPaginationParameter"
+                    }
+                  },
+                  "default": {
+                    "summary": "Missing ids and brand_ids",
+                    "value": {
+                      "description": "Parameter ids or brand_ids is required",
+                      "error": "ParameterMissing"
+                    }
+                  },
+                  "invalidPageSize": {
+                    "summary": "Invalid page size",
+                    "value": {
+                      "description": "page[size] must be between 1 and 100",
+                      "error": "InvalidPaginationParameter"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The email AI agents feature is not available.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundError"
+                },
+                "examples": {
+                  "default": {
+                    "$ref": "#/components/examples/EmailNotificationTemplateNotFoundErrorExample"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "read"
             ]
           }
         ]
@@ -19880,6 +20608,21 @@
           },
           {
             "$ref": "#/components/parameters/LookupRelationshipAutocompleteSourceFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteDynamicValuesFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteRequesterIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteAssigneeIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteOrganizationIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteTicketIdFragment"
           },
           {
             "$ref": "#/components/parameters/IncludeBoundaryIndicators"
@@ -29829,6 +30572,21 @@
           },
           {
             "$ref": "#/components/parameters/LookupRelationshipAutocompleteSourceFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteDynamicValuesFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteRequesterIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteAssigneeIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteOrganizationIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteTicketIdFragment"
           }
         ],
         "responses": {
@@ -30218,6 +30976,157 @@
           }
         ]
       }
+    },
+    "/api/v2/time_zones.json": {
+      "get": {
+        "tags": [
+          "Time Zones"
+        ],
+        "summary": "List Time Zones",
+        "description": "Lists all time zones known to Zendesk, along with their *current* UTC\noffset in minutes. For *full* offset information, including historical\nand future daylight-savings transitions, use\n[Show Time Zone](#show-time-zone).\n\nThe list is sorted by current UTC offset, then by name. The full list is\nalways returned in a single response; \u0060next_page\u0060 and \u0060previous_page\u0060\nare always null, and \u0060count\u0060 reflects the total number of time zones.\n\nThis endpoint does not require authentication and can be called anonymously.\nIf a request does supply an OAuth bearer token, the token must carry the\n\u0060account_settings:read\u0060 or \u0060read\u0060 scope.\n\n#### Allowed For\n\n* Anyone",
+        "operationId": "ListTimeZones",
+        "parameters": [
+          {
+            "name": "moment",
+            "in": "query",
+            "description": "When true, each time zone object includes a \u0060moment_packed\u0060 string that encodes time zone abbreviations, UTC offsets, and transition times.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTimeZones200Response"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "count": 152,
+                      "next_page": null,
+                      "previous_page": null,
+                      "time_zones": [
+                        {
+                          "formatted_offset": "GMT-12:00",
+                          "iana_name": "Etc/GMT\u002B12",
+                          "name": "International Date Line West",
+                          "offset": -720,
+                          "translated_name": "International Date Line West",
+                          "url": "https://company.zendesk.com/api/v2/time_zones/International%20Date%20Line%20West.json"
+                        },
+                        {
+                          "formatted_offset": "GMT\u002B01:00",
+                          "iana_name": "Europe/Copenhagen",
+                          "name": "Copenhagen",
+                          "offset": 60,
+                          "translated_name": "Copenhagen",
+                          "url": "https://company.zendesk.com/api/v2/time_zones/Copenhagen.json"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "account_settings:read",
+              "read"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/time_zones/{timeZone}.json": {
+      "get": {
+        "tags": [
+          "Time Zones"
+        ],
+        "summary": "Show Time Zone",
+        "description": "Shows detailed information for a single time zone, including its\ncurrent UTC offset.\n\nThis endpoint does not require authentication and can be called anonymously.\nIf a request does supply an OAuth bearer token, the token must carry the\n\u0060account_settings:read\u0060 or \u0060read\u0060 scope.\n\n#### Allowed For\n\n* Anyone",
+        "operationId": "ShowTimeZone",
+        "parameters": [
+          {
+            "name": "moment",
+            "in": "query",
+            "description": "When true, the \u0060time_zone\u0060 object includes a \u0060moment_packed\u0060 string that encodes time zone abbreviations, UTC offsets, and transition times.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShowTimeZone200Response"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "time_zone": {
+                        "formatted_offset": "GMT-05:00",
+                        "iana_name": "America/New_York",
+                        "name": "Eastern Time (US \u0026 Canada)",
+                        "offset": -300,
+                        "translated_name": "Eastern Time (US \u0026 Canada)",
+                        "url": "https://company.zendesk.com/api/v2/time_zones/Eastern%20Time%20%28US%20%26%20Canada%29.json"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No time zone matches the requested identifier. This is the generic\nAPI error shape used across the API for a not-found record: \u0060error\u0060\nis the exception class name as a string, and \u0060description\u0060 is a\nshort human-readable message (not an object with \u0060title\u0060/\u0060message\u0060).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShowTimeZone404Response"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "description": "Not found",
+                      "error": "RecordNotFound"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "account_settings:read",
+              "read"
+            ]
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "timeZone",
+          "in": "path",
+          "description": "Identifies the time zone to show. Accepts either:\n\n* An IANA Time Zone Database identifier, such as \u0022America/New_York\u0022.\n* An ActiveSupport (Rails) short time zone name, such as \u0022Eastern Time (US \u0026 Canada)\u0022.\n\nIANA identifiers contain a forward slash. Per RFC 3986 this must be\npercent-encoded as \u0022%2F\u0022 (such as \u0022America%2FNew_York\u0022), but the API also\naccepts a literal, unencoded slash in the path for compatibility with\nclients that do not encode it.\n\nReturns a 404 if the value does not match a known time zone.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "America/New_York"
+        }
+      ]
     },
     "/api/v2/trigger_categories": {
       "get": {
@@ -36347,6 +37256,21 @@
           },
           {
             "$ref": "#/components/parameters/LookupRelationshipAutocompleteSourceFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteDynamicValuesFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteRequesterIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteAssigneeIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteOrganizationIdFragment"
+          },
+          {
+            "$ref": "#/components/parameters/LookupRelationshipAutocompleteTicketIdFragment"
           },
           {
             "$ref": "#/components/parameters/UsersInclude"
@@ -46620,6 +47544,189 @@
         "properties": {
           "email_notification": {
             "$ref": "#/components/schemas/EmailNotificationObject"
+          }
+        }
+      },
+      "EmailNotificationTemplateCreateRequest": {
+        "required": [
+          "email_notification_template"
+        ],
+        "type": "object",
+        "properties": {
+          "email_notification_template": {
+            "$ref": "#/components/schemas/EmailNotificationTemplateCreateRequestEmailNotificationTemplate"
+          }
+        }
+      },
+      "EmailNotificationTemplateNotFoundError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundErrorError"
+          }
+        },
+        "example": {
+          "error": {
+            "message": "You\u2019ve reached this page because what you were looking for does not exist or there\u2019s been an error.",
+            "title": "Not Found"
+          }
+        }
+      },
+      "EmailNotificationTemplateObject": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "maxLength": 5000,
+            "type": "string",
+            "description": "Email body. Maximum 5000 characters. May include Zendesk placeholders."
+          },
+          "brand_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Active brand ids assigned to this template, returned as strings.\nA brand can belong to only one template. The default template is not assigned to brands.\n"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When this template was created",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "default": {
+            "type": "boolean",
+            "description": "Whether this template is the account default",
+            "readOnly": true
+          },
+          "default_body": {
+            "type": "string",
+            "description": "The built-in default email body, before any customization. Present only on the default template.\nUse it to pre-fill a new template.\n",
+            "readOnly": true
+          },
+          "default_subject": {
+            "type": "string",
+            "description": "The built-in default email subject, before any customization. Present only on the default template.\nUse it to pre-fill a new template.\n",
+            "readOnly": true
+          },
+          "id": {
+            "type": "string",
+            "description": "The template id. The unsaved account default uses 0.\nAfter the default is saved, requests to id 0 still address that template, and the response id is the saved template\u0027s id.\n",
+            "readOnly": true
+          },
+          "subject": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Email subject. Maximum 255 characters. May include Zendesk placeholders."
+          },
+          "template_name": {
+            "type": "string",
+            "description": "Display name of the template"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When this template was last updated",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "url": {
+            "type": "string",
+            "description": "The API URL of this email notification template",
+            "readOnly": true,
+            "x-client-original-format": "uri"
+          }
+        },
+        "example": {
+          "body": "{{ticket.latest_comment_html}}",
+          "brand_ids": [
+            "123456"
+          ],
+          "created_at": "2026-09-03T23:25:19Z",
+          "default": false,
+          "id": "01HQ6Z3DE28F34XBFCYH0SRM95",
+          "subject": "Re: {{ticket.title}}",
+          "template_name": "Brand AI Agent template",
+          "updated_at": "2026-09-03T23:25:19Z",
+          "url": "https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM95.json"
+        }
+      },
+      "EmailNotificationTemplateRecordInvalidError": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Error summary",
+            "example": "Record validation errors"
+          },
+          "details": {
+            "$ref": "#/components/schemas/EmailNotificationTemplateRecordInvalidErrorDetailsProperty"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error code",
+            "example": "RecordInvalid"
+          }
+        },
+        "example": {
+          "description": "Record validation errors",
+          "details": {
+            "base": [
+              "Invalid subject. Subject must not exceed 255 characters."
+            ]
+          },
+          "error": "RecordInvalid"
+        }
+      },
+      "EmailNotificationTemplateRequestError": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Human-readable error message"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error code"
+          }
+        },
+        "example": {
+          "description": "page[size] must be between 1 and 100",
+          "error": "InvalidPaginationParameter"
+        }
+      },
+      "EmailNotificationTemplateResponse": {
+        "type": "object",
+        "properties": {
+          "email_notification_template": {
+            "$ref": "#/components/schemas/EmailNotificationTemplateObject"
+          }
+        }
+      },
+      "EmailNotificationTemplateUpdateRequest": {
+        "required": [
+          "email_notification_template"
+        ],
+        "type": "object",
+        "properties": {
+          "email_notification_template": {
+            "$ref": "#/components/schemas/EmailNotificationTemplateUpdateRequestEmailNotificationTemplate"
+          }
+        }
+      },
+      "EmailNotificationTemplatesResponse": {
+        "type": "object",
+        "properties": {
+          "email_notification_templates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailNotificationTemplateObject"
+            },
+            "description": "Email notification templates for this page"
+          },
+          "links": {
+            "$ref": "#/components/schemas/CursorPaginationMetaLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CursorPaginationMetaMeta"
           }
         }
       },
@@ -57578,6 +58685,55 @@
           ]
         }
       },
+      "TimeZoneObject": {
+        "required": [
+          "name",
+          "iana_name",
+          "translated_name",
+          "url",
+          "offset",
+          "formatted_offset"
+        ],
+        "type": "object",
+        "properties": {
+          "formatted_offset": {
+            "type": "string",
+            "description": "The time zone\u0027s current UTC offset, formatted for display",
+            "example": "GMT\u002B01:00"
+          },
+          "iana_name": {
+            "type": "string",
+            "description": "The time zone\u0027s full identifier in the IANA Time Zone Database",
+            "example": "Europe/Copenhagen"
+          },
+          "moment_packed": {
+            "type": "string",
+            "description": "A packed string containing time zone abbreviations, UTC offsets, and transition times.\nOnly present in the response when the request\u0027s \u0060moment\u0060 query parameter is true.",
+            "nullable": true,
+            "example": "Europe/Copenhagen|CET CEST|-10 -20|010101010101010101010101010|1BWm0 ko0 dA0 iO0 e00 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0"
+          },
+          "name": {
+            "type": "string",
+            "description": "The time zone\u0027s name in ActiveSupport (Rails) short-name format",
+            "example": "Copenhagen"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The time zone\u0027s current UTC offset, in minutes. Reflects daylight-savings time if currently in effect.",
+            "example": 60
+          },
+          "translated_name": {
+            "type": "string",
+            "description": "The time zone\u0027s short name, translated into the requester\u0027s locale",
+            "example": "Copenhagen"
+          },
+          "url": {
+            "type": "string",
+            "description": "The API url of this time zone",
+            "example": "https://company.zendesk.com/api/v2/time_zones/Copenhagen.json"
+          }
+        }
+      },
       "TrialAccountAgentInput": {
         "type": "object",
         "properties": {
@@ -59938,6 +61094,11 @@
             "type": "integer",
             "description": "Automatically assigned on creation",
             "format": "int64",
+            "readOnly": true
+          },
+          "mixed_script": {
+            "type": "boolean",
+            "description": "Email identity type only. Indicates whether the email address mixes characters from more than one Unicode script, for example a Greek omicron in an otherwise Latin domain (UTS #39 \u00A75.1). Advisory only. The identity remains deliverable and email is still sent. Only returned to non-end-user callers on accounts with the feature enabled.",
             "readOnly": true
           },
           "ownership": {
@@ -69119,6 +70280,79 @@
         "description": "Brand separation information for the deleted user",
         "nullable": true
       },
+      "EmailNotificationTemplateCreateRequestEmailNotificationTemplate": {
+        "required": [
+          "template_name",
+          "subject",
+          "body"
+        ],
+        "type": "object",
+        "properties": {
+          "body": {
+            "maxLength": 5000,
+            "type": "string",
+            "description": "Email body. Maximum 5000 characters. May include Zendesk placeholders."
+          },
+          "brand_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Active brand ids to assign, as strings. Omit this property, send an empty array, or send null to leave the template unassigned.\nBrands that already belong to another template are rejected unless the \u0060reassign_brands\u0060 query parameter is true.\n",
+            "nullable": true
+          },
+          "subject": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Email subject. Maximum 255 characters. May include Zendesk placeholders."
+          },
+          "template_name": {
+            "type": "string",
+            "description": "Display name of the template"
+          }
+        }
+      },
+      "EmailNotificationTemplateNotFoundErrorError": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Human-readable error message"
+          },
+          "title": {
+            "type": "string",
+            "description": "Error title"
+          }
+        }
+      },
+      "EmailNotificationTemplateUpdateRequestEmailNotificationTemplate": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "maxLength": 5000,
+            "type": "string",
+            "description": "Email body. Maximum 5000 characters. May include Zendesk placeholders."
+          },
+          "brand_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Active brand ids to assign, as strings. Omit this property to keep the current brands.\nSend an empty array or null to remove every brand. Ignored when the id is 0.\nBrands that already belong to another template are rejected unless the \u0060reassign_brands\u0060 query parameter is true.\n",
+            "nullable": true
+          },
+          "subject": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Email subject. Maximum 255 characters. May include Zendesk placeholders."
+          },
+          "template_name": {
+            "type": "string",
+            "description": "Display name of the template"
+          }
+        },
+        "description": "Fields to change. Omitted template_name, subject, and body values are left unchanged.\nUpdating id 0 ignores brand_ids.\n"
+      },
       "EmailSettingsResponseSettings": {
         "type": "object",
         "properties": {
@@ -74486,6 +75720,48 @@
           }
         }
       },
+      "ListTimeZones200Response": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "the total record count"
+          },
+          "next_page": {
+            "type": "string",
+            "description": "the URL of the next page",
+            "nullable": true,
+            "x-client-original-format": "uri"
+          },
+          "previous_page": {
+            "type": "string",
+            "description": "the URL of the previous page",
+            "nullable": true,
+            "x-client-original-format": "uri"
+          },
+          "time_zones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimeZoneObject"
+            }
+          }
+        }
+      },
+      "ShowTimeZone404Response": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "A short, human-readable description of the error",
+            "example": "Not found"
+          },
+          "error": {
+            "type": "string",
+            "description": "The name of the error that occurred",
+            "example": "RecordNotFound"
+          }
+        }
+      },
       "ListTriggerCategories200Response": {
         "type": "object",
         "properties": {
@@ -74711,6 +75987,11 @@
       "AutocompleteUsersPostRequest": {
         "type": "object",
         "properties": {
+          "assignee_id": {
+            "type": "integer",
+            "description": "The id of the selected ticket assignee, used to resolve dynamic filters",
+            "format": "int64"
+          },
           "brand_id": {
             "$ref": "#/components/schemas/AutocompleteUsersPostRequestBrandId"
           },
@@ -74727,13 +76008,27 @@
             "description": "The name to search for the user",
             "example": "gil"
           },
+          "organization_id": {
+            "type": "integer",
+            "description": "The id of the organization the requester belongs to, used to resolve dynamic filters",
+            "format": "int64"
+          },
           "phone": {
             "type": "string",
             "description": "The phone number to search for the user"
           },
+          "requester_id": {
+            "type": "integer",
+            "description": "The id of the ticket requester, used to resolve dynamic filters",
+            "format": "int64"
+          },
           "source": {
             "type": "string",
             "description": "Source for lookup relationship autocomplete"
+          },
+          "ticket_id": {
+            "type": "string",
+            "description": "The id of the ticket being edited, used to resolve dynamic filters"
           }
         }
       },
@@ -75116,6 +76411,14 @@
           }
         }
       },
+      "ShowTimeZone200Response": {
+        "type": "object",
+        "properties": {
+          "time_zone": {
+            "$ref": "#/components/schemas/TimeZoneObject"
+          }
+        }
+      },
       "ReorderUserField200ResponseSchema": {
         "type": "string",
         "description": "Empty response",
@@ -75409,6 +76712,16 @@
       "DeletedUserObjectPhotoProperty": {
         "type": "object",
         "nullable": true
+      },
+      "EmailNotificationTemplateRecordInvalidErrorDetailsProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "Validation messages keyed by attribute. Subject and body length failures are returned under base.\nBrand failures are returned under brand_ids.\n"
       },
       "ErrorLinksProperty": {
         "type": "object"
@@ -80969,6 +82282,7 @@
           "UI_ORIGINATION",
           "API_ORIGINATION",
           "SLACK_ORIGINATION",
+          "EMAIL_ORIGINATION",
           "ACTION_FLOW_ORIGINATION",
           "UNKNOWN_ORIGINATION"
         ],
@@ -80992,6 +82306,10 @@
               "name": "SlackOrigination"
             },
             {
+              "value": "EMAIL_ORIGINATION",
+              "name": "EmailOrigination"
+            },
+            {
               "value": "ACTION_FLOW_ORIGINATION",
               "name": "ActionFlowOrigination"
             },
@@ -81007,6 +82325,7 @@
           "UI_ORIGINATION",
           "API_ORIGINATION",
           "SLACK_ORIGINATION",
+          "EMAIL_ORIGINATION",
           "ACTION_FLOW_ORIGINATION",
           "UNKNOWN_ORIGINATION"
         ],
@@ -81030,6 +82349,10 @@
               "name": "SlackOrigination"
             },
             {
+              "value": "EMAIL_ORIGINATION",
+              "name": "EmailOrigination"
+            },
+            {
               "value": "ACTION_FLOW_ORIGINATION",
               "name": "ActionFlowOrigination"
             },
@@ -81045,6 +82368,7 @@
           "UI_ORIGINATION",
           "API_ORIGINATION",
           "SLACK_ORIGINATION",
+          "EMAIL_ORIGINATION",
           "ACTION_FLOW_ORIGINATION",
           "UNKNOWN_ORIGINATION"
         ],
@@ -81066,6 +82390,10 @@
             {
               "value": "SLACK_ORIGINATION",
               "name": "SlackOrigination"
+            },
+            {
+              "value": "EMAIL_ORIGINATION",
+              "name": "EmailOrigination"
             },
             {
               "value": "ACTION_FLOW_ORIGINATION",
@@ -81603,6 +82931,68 @@
             {
               "value": "DESC",
               "name": "Desc1"
+            }
+          ]
+        }
+      },
+      "ListEmailNotificationTemplatesSortParameter": {
+        "enum": [
+          "created_at",
+          "-created_at",
+          "updated_at",
+          "-updated_at"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListEmailNotificationTemplatesSortParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created_at",
+              "name": "CreatedAt"
+            },
+            {
+              "value": "-created_at",
+              "name": "CreatedAt1"
+            },
+            {
+              "value": "updated_at",
+              "name": "UpdatedAt"
+            },
+            {
+              "value": "-updated_at",
+              "name": "UpdatedAt1"
+            }
+          ]
+        }
+      },
+      "ShowManyEmailNotificationTemplatesSortParameter": {
+        "enum": [
+          "created_at",
+          "-created_at",
+          "updated_at",
+          "-updated_at"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ShowManyEmailNotificationTemplatesSortParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created_at",
+              "name": "CreatedAt"
+            },
+            {
+              "value": "-created_at",
+              "name": "CreatedAt1"
+            },
+            {
+              "value": "updated_at",
+              "name": "UpdatedAt"
+            },
+            {
+              "value": "-updated_at",
+              "name": "UpdatedAt1"
             }
           ]
         }
@@ -87984,6 +89374,33 @@
         },
         "example": "es-419"
       },
+      "LookupRelationshipAutocompleteAssigneeIdFragment": {
+        "name": "assignee_id",
+        "in": "query",
+        "description": "The id of the selected ticket assignee. Used to resolve the assignee in dynamic filters.\nFor use with \u0060field_id\u0060 and \u0060source\u0060.\n",
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 7334148660734
+      },
+      "LookupRelationshipAutocompleteDynamicValuesFragment": {
+        "name": "filter[dynamic_values]",
+        "in": "query",
+        "description": "Provided values to be used with [dynamic filters](/api-reference/ticketing/lookup_relationships/lookup_relationships/#using-dynamic-filters).\nFor use with \u0060field_id\u0060 and \u0060source\u0060.\n",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "example": {
+            "ticket_brand_id": "456",
+            "ticket_fields_123": "123"
+          }
+        }
+      },
       "LookupRelationshipAutocompleteFieldIdFragment": {
         "name": "field_id",
         "in": "query",
@@ -87991,6 +89408,26 @@
         "schema": {
           "type": "string"
         }
+      },
+      "LookupRelationshipAutocompleteOrganizationIdFragment": {
+        "name": "organization_id",
+        "in": "query",
+        "description": "The id of the organization the requester belongs to. Used to resolve the organization in dynamic filters.\nFor use with \u0060field_id\u0060 and \u0060source\u0060.\n",
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 5633330889598
+      },
+      "LookupRelationshipAutocompleteRequesterIdFragment": {
+        "name": "requester_id",
+        "in": "query",
+        "description": "The id of the ticket requester. Used to resolve the requester in dynamic filters.\nFor use with \u0060field_id\u0060 and \u0060source\u0060.\n",
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "example": 264817272
       },
       "LookupRelationshipAutocompleteSourceFragment": {
         "name": "source",
@@ -88013,6 +89450,15 @@
             "value": "zen:user"
           }
         }
+      },
+      "LookupRelationshipAutocompleteTicketIdFragment": {
+        "name": "ticket_id",
+        "in": "query",
+        "description": "The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.\nUsed to resolve ticket values in dynamic filters. For use with \u0060field_id\u0060 and \u0060source\u0060.\n",
+        "schema": {
+          "type": "string"
+        },
+        "example": "1234"
       },
       "MacroAccess": {
         "name": "access",
@@ -105771,6 +107217,9 @@
       "name": "Countries"
     },
     {
+      "name": "Time Zones"
+    },
+    {
       "name": "Devices"
     },
     {
@@ -108966,189 +110415,6 @@
         }
       },
       "description": "The writable attributes accepted when updating a dynamic content item variant. The update is partial \u2014 any omitted attribute is left\nunchanged, and sending no attributes at all is accepted and changes nothing. \u0060locale_id\u0060 is not accepted: a variant\u0027s locale is fixed at\ncreation, and sending it has no effect\n"
-    },
-    "EmailNotificationTemplateCreateRequest": {
-      "required": [
-        "email_notification_template"
-      ],
-      "type": "object",
-      "properties": {
-        "email_notification_template": {
-          "$ref": "#/components/schemas/EmailNotificationTemplateCreateRequestEmailNotificationTemplate"
-        }
-      }
-    },
-    "EmailNotificationTemplateNotFoundError": {
-      "type": "object",
-      "properties": {
-        "error": {
-          "$ref": "#/components/schemas/EmailNotificationTemplateNotFoundErrorError"
-        }
-      },
-      "example": {
-        "error": {
-          "message": "You\u2019ve reached this page because what you were looking for does not exist or there\u2019s been an error.",
-          "title": "Not Found"
-        }
-      }
-    },
-    "EmailNotificationTemplateObject": {
-      "type": "object",
-      "properties": {
-        "body": {
-          "maxLength": 5000,
-          "type": "string",
-          "description": "Email body. Maximum 5000 characters. May include Zendesk placeholders."
-        },
-        "brand_ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Active brand ids assigned to this template, returned as strings.\nA brand can belong to only one template. The default template is not assigned to brands.\n"
-        },
-        "created_at": {
-          "type": "string",
-          "description": "When this template was created",
-          "format": "date-time",
-          "readOnly": true
-        },
-        "default": {
-          "type": "boolean",
-          "description": "Whether this template is the account default",
-          "readOnly": true
-        },
-        "default_body": {
-          "type": "string",
-          "description": "The built-in default email body, before any customization. Present only on the default template.\nUse it to pre-fill a new template.\n",
-          "readOnly": true
-        },
-        "default_subject": {
-          "type": "string",
-          "description": "The built-in default email subject, before any customization. Present only on the default template.\nUse it to pre-fill a new template.\n",
-          "readOnly": true
-        },
-        "id": {
-          "type": "string",
-          "description": "The template id. The unsaved account default uses 0.\nAfter the default is saved, requests to id 0 still address that template, and the response id is the saved template\u0027s id.\n",
-          "readOnly": true
-        },
-        "subject": {
-          "maxLength": 255,
-          "type": "string",
-          "description": "Email subject. Maximum 255 characters. May include Zendesk placeholders."
-        },
-        "template_name": {
-          "type": "string",
-          "description": "Display name of the template"
-        },
-        "updated_at": {
-          "type": "string",
-          "description": "When this template was last updated",
-          "format": "date-time",
-          "readOnly": true
-        },
-        "url": {
-          "type": "string",
-          "description": "The API URL of this email notification template",
-          "readOnly": true,
-          "x-client-original-format": "uri"
-        }
-      },
-      "example": {
-        "body": "{{ticket.latest_comment_html}}",
-        "brand_ids": [
-          "123456"
-        ],
-        "created_at": "2026-09-03T23:25:19Z",
-        "default": false,
-        "id": "01HQ6Z3DE28F34XBFCYH0SRM95",
-        "subject": "Re: {{ticket.title}}",
-        "template_name": "Brand AI Agent template",
-        "updated_at": "2026-09-03T23:25:19Z",
-        "url": "https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM95.json"
-      }
-    },
-    "EmailNotificationTemplateRecordInvalidError": {
-      "type": "object",
-      "properties": {
-        "description": {
-          "type": "string",
-          "description": "Error summary",
-          "example": "Record validation errors"
-        },
-        "details": {
-          "$ref": "#/components/schemas/EmailNotificationTemplateRecordInvalidErrorDetailsProperty"
-        },
-        "error": {
-          "type": "string",
-          "description": "Error code",
-          "example": "RecordInvalid"
-        }
-      },
-      "example": {
-        "description": "Record validation errors",
-        "details": {
-          "base": [
-            "Invalid subject. Subject must not exceed 255 characters."
-          ]
-        },
-        "error": "RecordInvalid"
-      }
-    },
-    "EmailNotificationTemplateRequestError": {
-      "type": "object",
-      "properties": {
-        "description": {
-          "type": "string",
-          "description": "Human-readable error message"
-        },
-        "error": {
-          "type": "string",
-          "description": "Error code"
-        }
-      },
-      "example": {
-        "description": "page[size] must be between 1 and 100",
-        "error": "InvalidPaginationParameter"
-      }
-    },
-    "EmailNotificationTemplateResponse": {
-      "type": "object",
-      "properties": {
-        "email_notification_template": {
-          "$ref": "#/components/schemas/EmailNotificationTemplateObject"
-        }
-      }
-    },
-    "EmailNotificationTemplateUpdateRequest": {
-      "required": [
-        "email_notification_template"
-      ],
-      "type": "object",
-      "properties": {
-        "email_notification_template": {
-          "$ref": "#/components/schemas/EmailNotificationTemplateUpdateRequestEmailNotificationTemplate"
-        }
-      }
-    },
-    "EmailNotificationTemplatesResponse": {
-      "type": "object",
-      "properties": {
-        "email_notification_templates": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/EmailNotificationTemplateObject"
-          },
-          "description": "Email notification templates for this page"
-        },
-        "links": {
-          "$ref": "#/components/schemas/CursorPaginationMetaLinks"
-        },
-        "meta": {
-          "$ref": "#/components/schemas/CursorPaginationMetaMeta"
-        }
-      }
     },
     "EndUserPermissionPolicyResponse": {
       "type": "object",
@@ -115494,51 +116760,6 @@
       },
       "description": "Device properties to update"
     },
-    "EmailNotificationTemplateCreateRequestEmailNotificationTemplate": {
-      "required": [
-        "template_name",
-        "subject",
-        "body"
-      ],
-      "type": "object",
-      "properties": {
-        "body": {
-          "maxLength": 5000,
-          "type": "string",
-          "description": "Email body. Maximum 5000 characters. May include Zendesk placeholders."
-        },
-        "brand_ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Active brand ids to assign, as strings. Omit this property, send an empty array, or send null to leave the template unassigned.\nBrands that already belong to another template are rejected unless the \u0060reassign_brands\u0060 query parameter is true.\n",
-          "nullable": true
-        },
-        "subject": {
-          "maxLength": 255,
-          "type": "string",
-          "description": "Email subject. Maximum 255 characters. May include Zendesk placeholders."
-        },
-        "template_name": {
-          "type": "string",
-          "description": "Display name of the template"
-        }
-      }
-    },
-    "EmailNotificationTemplateNotFoundErrorError": {
-      "type": "object",
-      "properties": {
-        "message": {
-          "type": "string",
-          "description": "Human-readable error message"
-        },
-        "title": {
-          "type": "string",
-          "description": "Error title"
-        }
-      }
-    },
     "EmailNotificationTemplateRecordInvalidErrorDetails": {
       "type": "object",
       "additionalProperties": {
@@ -115548,34 +116769,6 @@
         }
       },
       "description": "Validation messages keyed by attribute. Subject and body length failures are returned under base.\nBrand failures are returned under brand_ids.\n"
-    },
-    "EmailNotificationTemplateUpdateRequestEmailNotificationTemplate": {
-      "type": "object",
-      "properties": {
-        "body": {
-          "maxLength": 5000,
-          "type": "string",
-          "description": "Email body. Maximum 5000 characters. May include Zendesk placeholders."
-        },
-        "brand_ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Active brand ids to assign, as strings. Omit this property to keep the current brands.\nSend an empty array or null to remove every brand. Ignored when the id is 0.\nBrands that already belong to another template are rejected unless the \u0060reassign_brands\u0060 query parameter is true.\n",
-          "nullable": true
-        },
-        "subject": {
-          "maxLength": 255,
-          "type": "string",
-          "description": "Email subject. Maximum 255 characters. May include Zendesk placeholders."
-        },
-        "template_name": {
-          "type": "string",
-          "description": "Display name of the template"
-        }
-      },
-      "description": "Fields to change. Omitted template_name, subject, and body values are left unchanged.\nUpdating id 0 ignores brand_ids.\n"
     },
     "ErrorLinks": {
       "type": "object"
@@ -117616,16 +118809,6 @@
       "type": "object",
       "description": "A map of the object\u0027s custom field keys to their new values. Merged into the record: only the keys present in the map are written and\nany field key omitted from the map keeps its current value. A field key the object does not define is ignored, and a key sent with a\nblank value (null or an empty string) clears that field\u0027s value. Two exceptions: a read-only field such as a roll-up field is validated\nrather than cleared, and the standard field keys are recognised here, so sending one with a value returns a validation error instead of being\nignored. \u0060null\u0060 in place of the whole map is accepted and writes nothing, whereas a field key *inside* the map whose value is \u0060null\u0060\nclears that field\n",
       "nullable": true
-    },
-    "EmailNotificationTemplateRecordInvalidErrorDetailsProperty": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "description": "Validation messages keyed by attribute. Subject and body length failures are returned under base.\nBrand failures are returned under brand_ids.\n"
     },
     "EssentialsCardObjectFieldsItemProperty": {
       "type": "object"
