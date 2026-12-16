@@ -7,6 +7,7 @@ using Soenneker.Zendesk.OpenApiClient.Api.V2.Accounts;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Activities;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Any_channel;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Api_tokens;
+using Soenneker.Zendesk.OpenApiClient.Api.V2.Approval_attachment_uploads;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Approval_clarification_flow_messages;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Approval_requests;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Approval_workflow_instances;
@@ -127,6 +128,11 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Api_tokens.Api_tokensRequestBuilder Api_tokens
         {
             get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Api_tokens.Api_tokensRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The approval_attachment_uploads property</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Approval_attachment_uploads.Approval_attachment_uploadsRequestBuilder Approval_attachment_uploads
+        {
+            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Approval_attachment_uploads.Approval_attachment_uploadsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The approval_clarification_flow_messages property</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Approval_clarification_flow_messages.Approval_clarification_flow_messagesRequestBuilder Approval_clarification_flow_messages

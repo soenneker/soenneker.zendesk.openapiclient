@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item.Task_items;
+using Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item.Wont_do;
 using Soenneker.Zendesk.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +24,11 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item
         {
             get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item.Task_items.Task_itemsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The wont_do property</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item.Wont_do.Wont_doRequestBuilder Wont_do
+        {
+            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item.Wont_do.Wont_doRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item.WithTaskListItemRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -40,7 +46,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item
         {
         }
         /// <summary>
-        /// Deletes the task list with the specified id.#### Allowed For* Agents
+        /// Deletes the task list with the specified id.#### Allowed For* Admins
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +101,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Task_lists.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Zendesk.OpenApiClient.Models.TaskListInstanceResponse>(requestInfo, global::Soenneker.Zendesk.OpenApiClient.Models.TaskListInstanceResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the task list with the specified id.#### Allowed For* Agents
+        /// Deletes the task list with the specified id.#### Allowed For* Admins
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

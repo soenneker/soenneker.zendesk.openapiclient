@@ -33,6 +33,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("primary_external_auth") is { } nullNodePrimaryExternalAuth && nullNodePrimaryExternalAuth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrimaryExternalAuth = null;
             if (parseNode.GetChildNode("remote_bypass") is null) { _explicitNullValueRemoteBypass = default!; _explicitNullProperties?.Remove("remote_bypass"); }
             else if (parseNode.GetChildNode("remote_bypass") is { } nullNodeRemoteBypass && nullNodeRemoteBypass.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemoteBypass = null;
+            if (parseNode.GetChildNode("remote_bypass_name") is null) { _explicitNullValueRemoteBypassName = default!; _explicitNullProperties?.Remove("remote_bypass_name"); }
+            else if (parseNode.GetChildNode("remote_bypass_name") is { } nullNodeRemoteBypassName && nullNodeRemoteBypassName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemoteBypassName = null;
             if (parseNode.GetChildNode("remote_login") is null) { _explicitNullValueRemoteLogin = default!; _explicitNullProperties?.Remove("remote_login"); }
             else if (parseNode.GetChildNode("remote_login") is { } nullNodeRemoteLogin && nullNodeRemoteLogin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemoteLogin = null;
             if (parseNode.GetChildNode("security_policy_id") is null) { _explicitNullValueSecurityPolicyId = default!; _explicitNullProperties?.Remove("security_policy_id"); }
@@ -74,12 +76,12 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>The password property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentAllOf2Password? Password { get => _explicitNullValuePassword; set { _explicitNullValuePassword = value; AdditionalData?.Remove("password"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password"); else _explicitNullProperties?.Remove("password"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentAllOf2Password? _explicitNullValuePassword = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentPassword? Password { get => _explicitNullValuePassword; set { _explicitNullValuePassword = value; AdditionalData?.Remove("password"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password"); else _explicitNullProperties?.Remove("password"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentPassword? _explicitNullValuePassword = default!;
 #nullable restore
 #else
-        public global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentAllOf2Password Password { get => _explicitNullValuePassword; set { _explicitNullValuePassword = value; AdditionalData?.Remove("password"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password"); else _explicitNullProperties?.Remove("password"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentAllOf2Password _explicitNullValuePassword = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentPassword Password { get => _explicitNullValuePassword; set { _explicitNullValuePassword = value; AdditionalData?.Remove("password"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password"); else _explicitNullProperties?.Remove("password"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentPassword _explicitNullValuePassword = default!;
 #endif
         /// <summary>The primary_external_auth property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -94,6 +96,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>The remote_bypass property</summary>
         public int? RemoteBypass { get => _explicitNullValueRemoteBypass; set { _explicitNullValueRemoteBypass = value; AdditionalData?.Remove("remote_bypass"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remote_bypass"); else _explicitNullProperties?.Remove("remote_bypass"); } }
         private int? _explicitNullValueRemoteBypass = default!;
+        /// <summary>Who can bypass SSO when the service is interrupted. Either &quot;owner&quot; or &quot;admins&quot;, or null when bypass is disabled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RemoteBypassName { get => _explicitNullValueRemoteBypassName; set { _explicitNullValueRemoteBypassName = value; AdditionalData?.Remove("remote_bypass_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remote_bypass_name"); else _explicitNullProperties?.Remove("remote_bypass_name"); } }
+        private string? _explicitNullValueRemoteBypassName = default!;
+#nullable restore
+#else
+        public string RemoteBypassName { get => _explicitNullValueRemoteBypassName; set { _explicitNullValueRemoteBypassName = value; AdditionalData?.Remove("remote_bypass_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remote_bypass_name"); else _explicitNullProperties?.Remove("remote_bypass_name"); } }
+        private string _explicitNullValueRemoteBypassName = default!;
+#endif
         /// <summary>The remote_login property</summary>
         public bool? RemoteLogin { get => _explicitNullValueRemoteLogin; set { _explicitNullValueRemoteLogin = value; AdditionalData?.Remove("remote_login"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remote_login"); else _explicitNullProperties?.Remove("remote_login"); } }
         private bool? _explicitNullValueRemoteLogin = default!;
@@ -101,8 +113,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public long? SecurityPolicyId { get => _explicitNullValueSecurityPolicyId; set { _explicitNullValueSecurityPolicyId = value; AdditionalData?.Remove("security_policy_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_policy_id"); else _explicitNullProperties?.Remove("security_policy_id"); } }
         private long? _explicitNullValueSecurityPolicyId = default!;
         /// <summary>The security_policy_name property</summary>
-        public global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName? SecurityPolicyName { get => _explicitNullValueSecurityPolicyName; set { _explicitNullValueSecurityPolicyName = value; AdditionalData?.Remove("security_policy_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_policy_name"); else _explicitNullProperties?.Remove("security_policy_name"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName? _explicitNullValueSecurityPolicyName = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentSecurityPolicyName? SecurityPolicyName { get => _explicitNullValueSecurityPolicyName; set { _explicitNullValueSecurityPolicyName = value; AdditionalData?.Remove("security_policy_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_policy_name"); else _explicitNullProperties?.Remove("security_policy_name"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentSecurityPolicyName? _explicitNullValueSecurityPolicyName = default!;
         /// <summary>The sso_auto_redirect property</summary>
         public bool? SsoAutoRedirect { get => _explicitNullValueSsoAutoRedirect; set { _explicitNullValueSsoAutoRedirect = value; AdditionalData?.Remove("sso_auto_redirect"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sso_auto_redirect"); else _explicitNullProperties?.Remove("sso_auto_redirect"); } }
         private bool? _explicitNullValueSsoAutoRedirect = default!;
@@ -135,19 +147,20 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "enforce_sso", n => { EnforceSso = n.GetBoolValue(); } },
                 { "google_login", n => { GoogleLogin = n.GetBoolValue(); } },
                 { "office_365_allowed_tids", n => { Office365AllowedTids = n.GetStringValue(); } },
                 { "office_365_enforce_tid", n => { Office365EnforceTid = n.GetBoolValue(); } },
                 { "office_365_login", n => { Office365Login = n.GetBoolValue(); } },
-                { "password", n => { Password = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentAllOf2Password>(global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentAllOf2Password.CreateFromDiscriminatorValue); } },
+                { "password", n => { Password = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentPassword>(global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentPassword.CreateFromDiscriminatorValue); } },
                 { "primary_external_auth", n => { PrimaryExternalAuth = n.GetStringValue(); } },
                 { "remote_bypass", n => { RemoteBypass = n.GetIntValue(); } },
+                { "remote_bypass_name", n => { RemoteBypassName = n.GetStringValue(); } },
                 { "remote_login", n => { RemoteLogin = n.GetBoolValue(); } },
                 { "security_policy_id", n => { SecurityPolicyId = n.GetLongValue(); } },
-                { "security_policy_name", n => { var parsed = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecurityPolicyName = default; _explicitNullProperties?.Remove("security_policy_name"); AdditionalData["security_policy_name"] = unknown; } else { SecurityPolicyName = parsed; AdditionalData.Remove("security_policy_name"); } } },
+                { "security_policy_name", n => { var parsed = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentSecurityPolicyName>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecurityPolicyName = default; _explicitNullProperties?.Remove("security_policy_name"); AdditionalData["security_policy_name"] = unknown; } else { SecurityPolicyName = parsed; AdditionalData.Remove("security_policy_name"); } } },
                 { "sso_auto_redirect", n => { SsoAutoRedirect = n.GetBoolValue(); } },
                 { "two_factor_enforce", n => { TwoFactorEnforce = n.GetBoolValue(); } },
                 { "zendesk_login", n => { ZendeskLogin = n.GetBoolValue(); } },
@@ -165,12 +178,13 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteStringValue("office_365_allowed_tids", Office365AllowedTids);
             writer.WriteBoolValue("office_365_enforce_tid", Office365EnforceTid);
             writer.WriteBoolValue("office_365_login", Office365Login);
-            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentAllOf2Password>("password", Password);
+            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentPassword>("password", Password);
             writer.WriteStringValue("primary_external_auth", PrimaryExternalAuth);
             writer.WriteIntValue("remote_bypass", RemoteBypass);
+            writer.WriteStringValue("remote_bypass_name", RemoteBypassName);
             writer.WriteBoolValue("remote_login", RemoteLogin);
             writer.WriteLongValue("security_policy_id", SecurityPolicyId);
-            writer.WriteEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName>("security_policy_name", SecurityPolicyName);
+            writer.WriteEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationAgentSecurityPolicyName>("security_policy_name", SecurityPolicyName);
             writer.WriteBoolValue("sso_auto_redirect", SsoAutoRedirect);
             writer.WriteBoolValue("two_factor_enforce", TwoFactorEnforce);
             writer.WriteBoolValue("zendesk_login", ZendeskLogin);

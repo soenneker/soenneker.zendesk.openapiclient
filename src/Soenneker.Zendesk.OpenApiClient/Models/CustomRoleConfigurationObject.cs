@@ -18,6 +18,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("account_scoped_end_users_access") is null) { _explicitNullValueAccountScopedEndUsersAccess = default!; _explicitNullProperties?.Remove("account_scoped_end_users_access"); }
+            else if (parseNode.GetChildNode("account_scoped_end_users_access") is { } nullNodeAccountScopedEndUsersAccess && nullNodeAccountScopedEndUsersAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountScopedEndUsersAccess = null;
             if (parseNode.GetChildNode("actions_access") is null) { _explicitNullValueActionsAccess = default!; _explicitNullProperties?.Remove("actions_access"); }
             else if (parseNode.GetChildNode("actions_access") is { } nullNodeActionsAccess && nullNodeActionsAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActionsAccess = null;
             if (parseNode.GetChildNode("ai_agents") is null) { _explicitNullValueAiAgents = default!; _explicitNullProperties?.Remove("ai_agents"); }
@@ -26,12 +28,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("analytics") is { } nullNodeAnalytics && nullNodeAnalytics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Analytics = null;
             if (parseNode.GetChildNode("assign_agent_statuses") is null) { _explicitNullValueAssignAgentStatuses = default!; _explicitNullProperties?.Remove("assign_agent_statuses"); }
             else if (parseNode.GetChildNode("assign_agent_statuses") is { } nullNodeAssignAgentStatuses && nullNodeAssignAgentStatuses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssignAgentStatuses = null;
+            if (parseNode.GetChildNode("assign_tickets_to_any_brand") is null) { _explicitNullValueAssignTicketsToAnyBrand = default!; _explicitNullProperties?.Remove("assign_tickets_to_any_brand"); }
+            else if (parseNode.GetChildNode("assign_tickets_to_any_brand") is { } nullNodeAssignTicketsToAnyBrand && nullNodeAssignTicketsToAnyBrand.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssignTicketsToAnyBrand = null;
             if (parseNode.GetChildNode("brands_ticket_access") is null) { _explicitNullValueBrandsTicketAccess = default!; _explicitNullProperties?.Remove("brands_ticket_access"); }
             else if (parseNode.GetChildNode("brands_ticket_access") is { } nullNodeBrandsTicketAccess && nullNodeBrandsTicketAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BrandsTicketAccess = null;
             if (parseNode.GetChildNode("capacity_rules_access") is null) { _explicitNullValueCapacityRulesAccess = default!; _explicitNullProperties?.Remove("capacity_rules_access"); }
             else if (parseNode.GetChildNode("capacity_rules_access") is { } nullNodeCapacityRulesAccess && nullNodeCapacityRulesAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CapacityRulesAccess = null;
             if (parseNode.GetChildNode("change_management_access") is null) { _explicitNullValueChangeManagementAccess = default!; _explicitNullProperties?.Remove("change_management_access"); }
             else if (parseNode.GetChildNode("change_management_access") is { } nullNodeChangeManagementAccess && nullNodeChangeManagementAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChangeManagementAccess = null;
+            if (parseNode.GetChildNode("custom_objects") is null) { _explicitNullValueCustomObjects = default!; _explicitNullProperties?.Remove("custom_objects"); }
+            else if (parseNode.GetChildNode("custom_objects") is { } nullNodeCustomObjects && nullNodeCustomObjects.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomObjects = null;
             if (parseNode.GetChildNode("delete_brands") is null) { _explicitNullValueDeleteBrands = default!; _explicitNullProperties?.Remove("delete_brands"); }
             else if (parseNode.GetChildNode("delete_brands") is { } nullNodeDeleteBrands && nullNodeDeleteBrands.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeleteBrands = null;
             if (parseNode.GetChildNode("end_user_list_access") is null) { _explicitNullValueEndUserListAccess = default!; _explicitNullProperties?.Remove("end_user_list_access"); }
@@ -42,6 +48,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("execute_it_asset_management_actions") is { } nullNodeExecuteItAssetManagementActions && nullNodeExecuteItAssetManagementActions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExecuteItAssetManagementActions = null;
             if (parseNode.GetChildNode("explore_access") is null) { _explicitNullValueExploreAccess = default!; _explicitNullProperties?.Remove("explore_access"); }
             else if (parseNode.GetChildNode("explore_access") is { } nullNodeExploreAccess && nullNodeExploreAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExploreAccess = null;
+            if (parseNode.GetChildNode("explore_reports") is null) { _explicitNullValueExploreReports = default!; _explicitNullProperties?.Remove("explore_reports"); }
+            else if (parseNode.GetChildNode("explore_reports") is { } nullNodeExploreReports && nullNodeExploreReports.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExploreReports = null;
             if (parseNode.GetChildNode("export_views") is null) { _explicitNullValueExportViews = default!; _explicitNullProperties?.Remove("export_views"); }
             else if (parseNode.GetChildNode("export_views") is { } nullNodeExportViews && nullNodeExportViews.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExportViews = null;
             if (parseNode.GetChildNode("forum_access") is null) { _explicitNullValueForumAccess = default!; _explicitNullProperties?.Remove("forum_access"); }
@@ -54,10 +62,14 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("it_asset_management_access") is { } nullNodeItAssetManagementAccess && nullNodeItAssetManagementAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ItAssetManagementAccess = null;
             if (parseNode.GetChildNode("macro_access") is null) { _explicitNullValueMacroAccess = default!; _explicitNullProperties?.Remove("macro_access"); }
             else if (parseNode.GetChildNode("macro_access") is { } nullNodeMacroAccess && nullNodeMacroAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MacroAccess = null;
+            if (parseNode.GetChildNode("manage_action_flows") is null) { _explicitNullValueManageActionFlows = default!; _explicitNullProperties?.Remove("manage_action_flows"); }
+            else if (parseNode.GetChildNode("manage_action_flows") is { } nullNodeManageActionFlows && nullNodeManageActionFlows.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageActionFlows = null;
             if (parseNode.GetChildNode("manage_api_credentials") is null) { _explicitNullValueManageApiCredentials = default!; _explicitNullProperties?.Remove("manage_api_credentials"); }
             else if (parseNode.GetChildNode("manage_api_credentials") is { } nullNodeManageApiCredentials && nullNodeManageApiCredentials.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageApiCredentials = null;
             if (parseNode.GetChildNode("manage_approval_requests") is null) { _explicitNullValueManageApprovalRequests = default!; _explicitNullProperties?.Remove("manage_approval_requests"); }
             else if (parseNode.GetChildNode("manage_approval_requests") is { } nullNodeManageApprovalRequests && nullNodeManageApprovalRequests.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageApprovalRequests = null;
+            if (parseNode.GetChildNode("manage_automations") is null) { _explicitNullValueManageAutomations = default!; _explicitNullProperties?.Remove("manage_automations"); }
+            else if (parseNode.GetChildNode("manage_automations") is { } nullNodeManageAutomations && nullNodeManageAutomations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageAutomations = null;
             if (parseNode.GetChildNode("manage_brands") is null) { _explicitNullValueManageBrands = default!; _explicitNullProperties?.Remove("manage_brands"); }
             else if (parseNode.GetChildNode("manage_brands") is { } nullNodeManageBrands && nullNodeManageBrands.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageBrands = null;
             if (parseNode.GetChildNode("manage_business_rules") is null) { _explicitNullValueManageBusinessRules = default!; _explicitNullProperties?.Remove("manage_business_rules"); }
@@ -76,6 +88,10 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("manage_extensions_and_channels") is { } nullNodeManageExtensionsAndChannels && nullNodeManageExtensionsAndChannels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageExtensionsAndChannels = null;
             if (parseNode.GetChildNode("manage_facebook") is null) { _explicitNullValueManageFacebook = default!; _explicitNullProperties?.Remove("manage_facebook"); }
             else if (parseNode.GetChildNode("manage_facebook") is { } nullNodeManageFacebook && nullNodeManageFacebook.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageFacebook = null;
+            if (parseNode.GetChildNode("manage_group_memberships") is null) { _explicitNullValueManageGroupMemberships = default!; _explicitNullProperties?.Remove("manage_group_memberships"); }
+            else if (parseNode.GetChildNode("manage_group_memberships") is { } nullNodeManageGroupMemberships && nullNodeManageGroupMemberships.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageGroupMemberships = null;
+            if (parseNode.GetChildNode("manage_groups") is null) { _explicitNullValueManageGroups = default!; _explicitNullProperties?.Remove("manage_groups"); }
+            else if (parseNode.GetChildNode("manage_groups") is { } nullNodeManageGroups && nullNodeManageGroups.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageGroups = null;
             if (parseNode.GetChildNode("manage_ip_bans") is null) { _explicitNullValueManageIpBans = default!; _explicitNullProperties?.Remove("manage_ip_bans"); }
             else if (parseNode.GetChildNode("manage_ip_bans") is { } nullNodeManageIpBans && nullNodeManageIpBans.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageIpBans = null;
             if (parseNode.GetChildNode("manage_it_asset_configuration") is null) { _explicitNullValueManageItAssetConfiguration = default!; _explicitNullProperties?.Remove("manage_it_asset_configuration"); }
@@ -86,8 +102,22 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("manage_malicious_attachments") is { } nullNodeManageMaliciousAttachments && nullNodeManageMaliciousAttachments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageMaliciousAttachments = null;
             if (parseNode.GetChildNode("manage_organization_fields") is null) { _explicitNullValueManageOrganizationFields = default!; _explicitNullProperties?.Remove("manage_organization_fields"); }
             else if (parseNode.GetChildNode("manage_organization_fields") is { } nullNodeManageOrganizationFields && nullNodeManageOrganizationFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageOrganizationFields = null;
+            if (parseNode.GetChildNode("manage_organizations") is null) { _explicitNullValueManageOrganizations = default!; _explicitNullProperties?.Remove("manage_organizations"); }
+            else if (parseNode.GetChildNode("manage_organizations") is { } nullNodeManageOrganizations && nullNodeManageOrganizations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageOrganizations = null;
+            if (parseNode.GetChildNode("manage_roles") is null) { _explicitNullValueManageRoles = default!; _explicitNullProperties?.Remove("manage_roles"); }
+            else if (parseNode.GetChildNode("manage_roles") is { } nullNodeManageRoles && nullNodeManageRoles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageRoles = null;
+            if (parseNode.GetChildNode("manage_skills") is null) { _explicitNullValueManageSkills = default!; _explicitNullProperties?.Remove("manage_skills"); }
+            else if (parseNode.GetChildNode("manage_skills") is { } nullNodeManageSkills && nullNodeManageSkills.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageSkills = null;
+            if (parseNode.GetChildNode("manage_slas") is null) { _explicitNullValueManageSlas = default!; _explicitNullProperties?.Remove("manage_slas"); }
+            else if (parseNode.GetChildNode("manage_slas") is { } nullNodeManageSlas && nullNodeManageSlas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageSlas = null;
             if (parseNode.GetChildNode("manage_support_apps") is null) { _explicitNullValueManageSupportApps = default!; _explicitNullProperties?.Remove("manage_support_apps"); }
             else if (parseNode.GetChildNode("manage_support_apps") is { } nullNodeManageSupportApps && nullNodeManageSupportApps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageSupportApps = null;
+            if (parseNode.GetChildNode("manage_suspended_tickets") is null) { _explicitNullValueManageSuspendedTickets = default!; _explicitNullProperties?.Remove("manage_suspended_tickets"); }
+            else if (parseNode.GetChildNode("manage_suspended_tickets") is { } nullNodeManageSuspendedTickets && nullNodeManageSuspendedTickets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageSuspendedTickets = null;
+            if (parseNode.GetChildNode("manage_tasks") is null) { _explicitNullValueManageTasks = default!; _explicitNullProperties?.Remove("manage_tasks"); }
+            else if (parseNode.GetChildNode("manage_tasks") is { } nullNodeManageTasks && nullNodeManageTasks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageTasks = null;
+            if (parseNode.GetChildNode("manage_team_members") is null) { _explicitNullValueManageTeamMembers = default!; _explicitNullProperties?.Remove("manage_team_members"); }
+            else if (parseNode.GetChildNode("manage_team_members") is { } nullNodeManageTeamMembers && nullNodeManageTeamMembers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageTeamMembers = null;
             if (parseNode.GetChildNode("manage_ticket_fields") is null) { _explicitNullValueManageTicketFields = default!; _explicitNullProperties?.Remove("manage_ticket_fields"); }
             else if (parseNode.GetChildNode("manage_ticket_fields") is { } nullNodeManageTicketFields && nullNodeManageTicketFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageTicketFields = null;
             if (parseNode.GetChildNode("manage_ticket_forms") is null) { _explicitNullValueManageTicketForms = default!; _explicitNullProperties?.Remove("manage_ticket_forms"); }
@@ -108,6 +138,10 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("mask_end_user_name") is { } nullNodeMaskEndUserName && nullNodeMaskEndUserName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaskEndUserName = null;
             if (parseNode.GetChildNode("mask_end_user_phone") is null) { _explicitNullValueMaskEndUserPhone = default!; _explicitNullProperties?.Remove("mask_end_user_phone"); }
             else if (parseNode.GetChildNode("mask_end_user_phone") is { } nullNodeMaskEndUserPhone && nullNodeMaskEndUserPhone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaskEndUserPhone = null;
+            if (parseNode.GetChildNode("mask_pii_in_ticket_comments") is null) { _explicitNullValueMaskPiiInTicketComments = default!; _explicitNullProperties?.Remove("mask_pii_in_ticket_comments"); }
+            else if (parseNode.GetChildNode("mask_pii_in_ticket_comments") is { } nullNodeMaskPiiInTicketComments && nullNodeMaskPiiInTicketComments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaskPiiInTicketComments = null;
+            if (parseNode.GetChildNode("modify_ai_agent_tickets") is null) { _explicitNullValueModifyAiAgentTickets = default!; _explicitNullProperties?.Remove("modify_ai_agent_tickets"); }
+            else if (parseNode.GetChildNode("modify_ai_agent_tickets") is { } nullNodeModifyAiAgentTickets && nullNodeModifyAiAgentTickets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModifyAiAgentTickets = null;
             if (parseNode.GetChildNode("modify_closed_tickets") is null) { _explicitNullValueModifyClosedTickets = default!; _explicitNullProperties?.Remove("modify_closed_tickets"); }
             else if (parseNode.GetChildNode("modify_closed_tickets") is { } nullNodeModifyClosedTickets && nullNodeModifyClosedTickets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModifyClosedTickets = null;
             if (parseNode.GetChildNode("organization_editing") is null) { _explicitNullValueOrganizationEditing = default!; _explicitNullProperties?.Remove("organization_editing"); }
@@ -118,8 +152,12 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("report_access") is { } nullNodeReportAccess && nullNodeReportAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReportAccess = null;
             if (parseNode.GetChildNode("side_conversation_create") is null) { _explicitNullValueSideConversationCreate = default!; _explicitNullProperties?.Remove("side_conversation_create"); }
             else if (parseNode.GetChildNode("side_conversation_create") is { } nullNodeSideConversationCreate && nullNodeSideConversationCreate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SideConversationCreate = null;
+            if (parseNode.GetChildNode("takeover_ai_agent_tickets") is null) { _explicitNullValueTakeoverAiAgentTickets = default!; _explicitNullProperties?.Remove("takeover_ai_agent_tickets"); }
+            else if (parseNode.GetChildNode("takeover_ai_agent_tickets") is { } nullNodeTakeoverAiAgentTickets && nullNodeTakeoverAiAgentTickets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TakeoverAiAgentTickets = null;
             if (parseNode.GetChildNode("ticket_access") is null) { _explicitNullValueTicketAccess = default!; _explicitNullProperties?.Remove("ticket_access"); }
             else if (parseNode.GetChildNode("ticket_access") is { } nullNodeTicketAccess && nullNodeTicketAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketAccess = null;
+            if (parseNode.GetChildNode("ticket_bulk_edit") is null) { _explicitNullValueTicketBulkEdit = default!; _explicitNullProperties?.Remove("ticket_bulk_edit"); }
+            else if (parseNode.GetChildNode("ticket_bulk_edit") is { } nullNodeTicketBulkEdit && nullNodeTicketBulkEdit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketBulkEdit = null;
             if (parseNode.GetChildNode("ticket_comment_access") is null) { _explicitNullValueTicketCommentAccess = default!; _explicitNullProperties?.Remove("ticket_comment_access"); }
             else if (parseNode.GetChildNode("ticket_comment_access") is { } nullNodeTicketCommentAccess && nullNodeTicketCommentAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketCommentAccess = null;
             if (parseNode.GetChildNode("ticket_deletion") is null) { _explicitNullValueTicketDeletion = default!; _explicitNullProperties?.Remove("ticket_deletion"); }
@@ -128,6 +166,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("ticket_editing") is { } nullNodeTicketEditing && nullNodeTicketEditing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketEditing = null;
             if (parseNode.GetChildNode("ticket_merge") is null) { _explicitNullValueTicketMerge = default!; _explicitNullProperties?.Remove("ticket_merge"); }
             else if (parseNode.GetChildNode("ticket_merge") is { } nullNodeTicketMerge && nullNodeTicketMerge.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketMerge = null;
+            if (parseNode.GetChildNode("ticket_redaction") is null) { _explicitNullValueTicketRedaction = default!; _explicitNullProperties?.Remove("ticket_redaction"); }
+            else if (parseNode.GetChildNode("ticket_redaction") is { } nullNodeTicketRedaction && nullNodeTicketRedaction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketRedaction = null;
             if (parseNode.GetChildNode("ticket_tag_editing") is null) { _explicitNullValueTicketTagEditing = default!; _explicitNullProperties?.Remove("ticket_tag_editing"); }
             else if (parseNode.GetChildNode("ticket_tag_editing") is { } nullNodeTicketTagEditing && nullNodeTicketTagEditing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketTagEditing = null;
             if (parseNode.GetChildNode("twitter_search_access") is null) { _explicitNullValueTwitterSearchAccess = default!; _explicitNullProperties?.Remove("twitter_search_access"); }
@@ -152,14 +192,23 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("view_deleted_tickets") is { } nullNodeViewDeletedTickets && nullNodeViewDeletedTickets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewDeletedTickets = null;
             if (parseNode.GetChildNode("view_filter_tickets") is null) { _explicitNullValueViewFilterTickets = default!; _explicitNullProperties?.Remove("view_filter_tickets"); }
             else if (parseNode.GetChildNode("view_filter_tickets") is { } nullNodeViewFilterTickets && nullNodeViewFilterTickets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewFilterTickets = null;
+            if (parseNode.GetChildNode("view_qa_insights") is null) { _explicitNullValueViewQaInsights = default!; _explicitNullProperties?.Remove("view_qa_insights"); }
+            else if (parseNode.GetChildNode("view_qa_insights") is { } nullNodeViewQaInsights && nullNodeViewQaInsights.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewQaInsights = null;
+            if (parseNode.GetChildNode("view_quality_score") is null) { _explicitNullValueViewQualityScore = default!; _explicitNullProperties?.Remove("view_quality_score"); }
+            else if (parseNode.GetChildNode("view_quality_score") is { } nullNodeViewQualityScore && nullNodeViewQualityScore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewQualityScore = null;
             if (parseNode.GetChildNode("view_reduced_count") is null) { _explicitNullValueViewReducedCount = default!; _explicitNullProperties?.Remove("view_reduced_count"); }
             else if (parseNode.GetChildNode("view_reduced_count") is { } nullNodeViewReducedCount && nullNodeViewReducedCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewReducedCount = null;
+            if (parseNode.GetChildNode("view_transaction_logs") is null) { _explicitNullValueViewTransactionLogs = default!; _explicitNullProperties?.Remove("view_transaction_logs"); }
+            else if (parseNode.GetChildNode("view_transaction_logs") is { } nullNodeViewTransactionLogs && nullNodeViewTransactionLogs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewTransactionLogs = null;
             if (parseNode.GetChildNode("voice_access") is null) { _explicitNullValueVoiceAccess = default!; _explicitNullProperties?.Remove("voice_access"); }
             else if (parseNode.GetChildNode("voice_access") is { } nullNodeVoiceAccess && nullNodeVoiceAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VoiceAccess = null;
             if (parseNode.GetChildNode("voice_dashboard_access") is null) { _explicitNullValueVoiceDashboardAccess = default!; _explicitNullProperties?.Remove("voice_dashboard_access"); }
             else if (parseNode.GetChildNode("voice_dashboard_access") is { } nullNodeVoiceDashboardAccess && nullNodeVoiceDashboardAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VoiceDashboardAccess = null;
         }
 
+        /// <summary>Whether or not the role can access end users across all brands in the account</summary>
+        public bool? AccountScopedEndUsersAccess { get => _explicitNullValueAccountScopedEndUsersAccess; set { _explicitNullValueAccountScopedEndUsersAccess = value; AdditionalData?.Remove("account_scoped_end_users_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("account_scoped_end_users_access"); else _explicitNullProperties?.Remove("account_scoped_end_users_access"); } }
+        private bool? _explicitNullValueAccountScopedEndUsersAccess = default!;
         /// <summary>What level of actions access the agent has. Allowed values: &quot;none&quot;, &quot;workflows_and_zendesk&quot;, &quot;all&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -195,6 +244,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>Whether or not the agent can assign agent statuses</summary>
         public bool? AssignAgentStatuses { get => _explicitNullValueAssignAgentStatuses; set { _explicitNullValueAssignAgentStatuses = value; AdditionalData?.Remove("assign_agent_statuses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assign_agent_statuses"); else _explicitNullProperties?.Remove("assign_agent_statuses"); } }
         private bool? _explicitNullValueAssignAgentStatuses = default!;
+        /// <summary>Whether or not the agent can assign tickets to any brand</summary>
+        public bool? AssignTicketsToAnyBrand { get => _explicitNullValueAssignTicketsToAnyBrand; set { _explicitNullValueAssignTicketsToAnyBrand = value; AdditionalData?.Remove("assign_tickets_to_any_brand"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assign_tickets_to_any_brand"); else _explicitNullProperties?.Remove("assign_tickets_to_any_brand"); } }
+        private bool? _explicitNullValueAssignTicketsToAnyBrand = default!;
         /// <summary>Whether or not the agent can assign tickets to any group</summary>
         public bool? AssignTicketsToAnyGroup { get; private set; }
         /// <summary>What kind of ticket brands the agent can access. Allowed values: &quot;all&quot;, &quot;within-brands&quot;, &quot;selected-brands&quot;</summary>
@@ -229,6 +281,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #endif
         /// <summary>Whether or not the agent has access to Chat</summary>
         public bool? ChatAccess { get; private set; }
+        /// <summary>The agent&apos;s access to custom objects, keyed by custom object key. Each entry grants the listed scopes. Keys must exist on the account. Allowed scope values: &quot;read&quot;, &quot;create&quot;, &quot;update&quot;, &quot;delete&quot; - a nonempty scope list must include &quot;read&quot;. Requests without a &quot;scopes&quot; list for a key are rejected.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectCustomObjectsProperty? CustomObjects { get => _explicitNullValueCustomObjects; set { _explicitNullValueCustomObjects = value; AdditionalData?.Remove("custom_objects"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_objects"); else _explicitNullProperties?.Remove("custom_objects"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectCustomObjectsProperty? _explicitNullValueCustomObjects = default!;
+#nullable restore
+#else
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectCustomObjectsProperty CustomObjects { get => _explicitNullValueCustomObjects; set { _explicitNullValueCustomObjects = value; AdditionalData?.Remove("custom_objects"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_objects"); else _explicitNullProperties?.Remove("custom_objects"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectCustomObjectsProperty _explicitNullValueCustomObjects = default!;
+#endif
         /// <summary>Whether or not the agent can delete brands. Deletion is limited by the scope of `manage_brands`: &quot;all&quot; allows any brand, &quot;member&quot; only brands the agent belongs to, and &quot;none&quot; disables deletion regardless of this value</summary>
         public bool? DeleteBrands { get => _explicitNullValueDeleteBrands; set { _explicitNullValueDeleteBrands = value; AdditionalData?.Remove("delete_brands"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_brands"); else _explicitNullProperties?.Remove("delete_brands"); } }
         private bool? _explicitNullValueDeleteBrands = default!;
@@ -265,6 +327,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string ExploreAccess { get => _explicitNullValueExploreAccess; set { _explicitNullValueExploreAccess = value; AdditionalData?.Remove("explore_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("explore_access"); else _explicitNullProperties?.Remove("explore_access"); } }
         private string _explicitNullValueExploreAccess = default!;
 #endif
+        /// <summary>The agent&apos;s level of access to Explore reports</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectExploreReports? ExploreReports { get => _explicitNullValueExploreReports; set { _explicitNullValueExploreReports = value; AdditionalData?.Remove("explore_reports"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("explore_reports"); else _explicitNullProperties?.Remove("explore_reports"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectExploreReports? _explicitNullValueExploreReports = default!;
+#nullable restore
+#else
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectExploreReports ExploreReports { get => _explicitNullValueExploreReports; set { _explicitNullValueExploreReports = value; AdditionalData?.Remove("explore_reports"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("explore_reports"); else _explicitNullProperties?.Remove("explore_reports"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectExploreReports _explicitNullValueExploreReports = default!;
+#endif
         /// <summary>Whether or not the agent can export views</summary>
         public bool? ExportViews { get => _explicitNullValueExportViews; set { _explicitNullValueExportViews = value; AdditionalData?.Remove("export_views"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("export_views"); else _explicitNullProperties?.Remove("export_views"); } }
         private bool? _explicitNullValueExportViews = default!;
@@ -293,9 +365,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string GroupsTicketAccess { get => _explicitNullValueGroupsTicketAccess; set { _explicitNullValueGroupsTicketAccess = value; AdditionalData?.Remove("groups_ticket_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groups_ticket_access"); else _explicitNullProperties?.Remove("groups_ticket_access"); } }
         private string _explicitNullValueGroupsTicketAccess = default!;
 #endif
-        /// <summary>Whether or not the agent can access IT asset management</summary>
-        public bool? ItAssetManagementAccess { get => _explicitNullValueItAssetManagementAccess; set { _explicitNullValueItAssetManagementAccess = value; AdditionalData?.Remove("it_asset_management_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("it_asset_management_access"); else _explicitNullProperties?.Remove("it_asset_management_access"); } }
-        private bool? _explicitNullValueItAssetManagementAccess = default!;
+        /// <summary>What level of access the agent has to IT asset management. Allowed values: &quot;none&quot;, &quot;view&quot;, &quot;assign&quot;, &quot;full&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ItAssetManagementAccess { get => _explicitNullValueItAssetManagementAccess; set { _explicitNullValueItAssetManagementAccess = value; AdditionalData?.Remove("it_asset_management_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("it_asset_management_access"); else _explicitNullProperties?.Remove("it_asset_management_access"); } }
+        private string? _explicitNullValueItAssetManagementAccess = default!;
+#nullable restore
+#else
+        public string ItAssetManagementAccess { get => _explicitNullValueItAssetManagementAccess; set { _explicitNullValueItAssetManagementAccess = value; AdditionalData?.Remove("it_asset_management_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("it_asset_management_access"); else _explicitNullProperties?.Remove("it_asset_management_access"); } }
+        private string _explicitNullValueItAssetManagementAccess = default!;
+#endif
         /// <summary>Whether or not the agent is a light agent</summary>
         public bool? LightAgent { get; private set; }
         /// <summary>What the agent can do with macros. Allowed values: &quot;full&quot;, &quot;manage-group&quot;, &quot;manage-personal&quot;, &quot;readonly&quot;</summary>
@@ -308,12 +387,18 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string MacroAccess { get => _explicitNullValueMacroAccess; set { _explicitNullValueMacroAccess = value; AdditionalData?.Remove("macro_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("macro_access"); else _explicitNullProperties?.Remove("macro_access"); } }
         private string _explicitNullValueMacroAccess = default!;
 #endif
+        /// <summary>What the agent can do with action flows, custom actions, and connections. Allowed values are &quot;none&quot;, &quot;view&quot;, &quot;create_edit_owned&quot;, and &quot;full&quot;.</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectManageActionFlows? ManageActionFlows { get => _explicitNullValueManageActionFlows; set { _explicitNullValueManageActionFlows = value; AdditionalData?.Remove("manage_action_flows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_action_flows"); else _explicitNullProperties?.Remove("manage_action_flows"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectManageActionFlows? _explicitNullValueManageActionFlows = default!;
         /// <summary>Whether the agent can manage API credentials</summary>
         public bool? ManageApiCredentials { get => _explicitNullValueManageApiCredentials; set { _explicitNullValueManageApiCredentials = value; AdditionalData?.Remove("manage_api_credentials"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_api_credentials"); else _explicitNullProperties?.Remove("manage_api_credentials"); } }
         private bool? _explicitNullValueManageApiCredentials = default!;
         /// <summary>Whether the agent can create and manage approval requests</summary>
         public bool? ManageApprovalRequests { get => _explicitNullValueManageApprovalRequests; set { _explicitNullValueManageApprovalRequests = value; AdditionalData?.Remove("manage_approval_requests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_approval_requests"); else _explicitNullProperties?.Remove("manage_approval_requests"); } }
         private bool? _explicitNullValueManageApprovalRequests = default!;
+        /// <summary>Whether or not the agent can manage automations</summary>
+        public bool? ManageAutomations { get => _explicitNullValueManageAutomations; set { _explicitNullValueManageAutomations = value; AdditionalData?.Remove("manage_automations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_automations"); else _explicitNullProperties?.Remove("manage_automations"); } }
+        private bool? _explicitNullValueManageAutomations = default!;
         /// <summary>Which brands the agent can create and update. &quot;all&quot; covers every brand and brand settings. &quot;member&quot; covers only brands the agent belongs to. Allowed values: &quot;all&quot;, &quot;member&quot;, &quot;none&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -355,9 +440,22 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>Whether or not the agent can manage Facebook pages</summary>
         public bool? ManageFacebook { get => _explicitNullValueManageFacebook; set { _explicitNullValueManageFacebook = value; AdditionalData?.Remove("manage_facebook"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_facebook"); else _explicitNullProperties?.Remove("manage_facebook"); } }
         private bool? _explicitNullValueManageFacebook = default!;
-        /// <summary>Whether or not the agent can manage IP bans</summary>
-        public bool? ManageIpBans { get => _explicitNullValueManageIpBans; set { _explicitNullValueManageIpBans = value; AdditionalData?.Remove("manage_ip_bans"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_ip_bans"); else _explicitNullProperties?.Remove("manage_ip_bans"); } }
-        private bool? _explicitNullValueManageIpBans = default!;
+        /// <summary>Whether or not the agent can manage group memberships</summary>
+        public bool? ManageGroupMemberships { get => _explicitNullValueManageGroupMemberships; set { _explicitNullValueManageGroupMemberships = value; AdditionalData?.Remove("manage_group_memberships"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_group_memberships"); else _explicitNullProperties?.Remove("manage_group_memberships"); } }
+        private bool? _explicitNullValueManageGroupMemberships = default!;
+        /// <summary>Whether or not the agent can manage groups</summary>
+        public bool? ManageGroups { get => _explicitNullValueManageGroups; set { _explicitNullValueManageGroups = value; AdditionalData?.Remove("manage_groups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_groups"); else _explicitNullProperties?.Remove("manage_groups"); } }
+        private bool? _explicitNullValueManageGroups = default!;
+        /// <summary>What the agent can do with IP bans. Allowed values: &quot;all&quot;, &quot;readonly&quot;, &quot;none&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ManageIpBans { get => _explicitNullValueManageIpBans; set { _explicitNullValueManageIpBans = value; AdditionalData?.Remove("manage_ip_bans"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_ip_bans"); else _explicitNullProperties?.Remove("manage_ip_bans"); } }
+        private string? _explicitNullValueManageIpBans = default!;
+#nullable restore
+#else
+        public string ManageIpBans { get => _explicitNullValueManageIpBans; set { _explicitNullValueManageIpBans = value; AdditionalData?.Remove("manage_ip_bans"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_ip_bans"); else _explicitNullProperties?.Remove("manage_ip_bans"); } }
+        private string _explicitNullValueManageIpBans = default!;
+#endif
         /// <summary>Whether or not the agent can manage IT asset configuration</summary>
         public bool? ManageItAssetConfiguration { get => _explicitNullValueManageItAssetConfiguration; set { _explicitNullValueManageItAssetConfiguration = value; AdditionalData?.Remove("manage_it_asset_configuration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_it_asset_configuration"); else _explicitNullProperties?.Remove("manage_it_asset_configuration"); } }
         private bool? _explicitNullValueManageItAssetConfiguration = default!;
@@ -370,9 +468,44 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>Whether or not the agent can create and manage organization fields</summary>
         public bool? ManageOrganizationFields { get => _explicitNullValueManageOrganizationFields; set { _explicitNullValueManageOrganizationFields = value; AdditionalData?.Remove("manage_organization_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_organization_fields"); else _explicitNullProperties?.Remove("manage_organization_fields"); } }
         private bool? _explicitNullValueManageOrganizationFields = default!;
+        /// <summary>Whether or not the agent can manage organizations</summary>
+        public bool? ManageOrganizations { get => _explicitNullValueManageOrganizations; set { _explicitNullValueManageOrganizations = value; AdditionalData?.Remove("manage_organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_organizations"); else _explicitNullProperties?.Remove("manage_organizations"); } }
+        private bool? _explicitNullValueManageOrganizations = default!;
+        /// <summary>What the agent can do with custom roles. Returned values: &quot;all&quot; (admin roles only), &quot;all-except-self&quot;, &quot;none&quot;. Writable values on create or update: &quot;all-except-self&quot;, &quot;none&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ManageRoles { get => _explicitNullValueManageRoles; set { _explicitNullValueManageRoles = value; AdditionalData?.Remove("manage_roles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_roles"); else _explicitNullProperties?.Remove("manage_roles"); } }
+        private string? _explicitNullValueManageRoles = default!;
+#nullable restore
+#else
+        public string ManageRoles { get => _explicitNullValueManageRoles; set { _explicitNullValueManageRoles = value; AdditionalData?.Remove("manage_roles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_roles"); else _explicitNullProperties?.Remove("manage_roles"); } }
+        private string _explicitNullValueManageRoles = default!;
+#endif
+        /// <summary>Whether or not the agent can manage skills</summary>
+        public bool? ManageSkills { get => _explicitNullValueManageSkills; set { _explicitNullValueManageSkills = value; AdditionalData?.Remove("manage_skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_skills"); else _explicitNullProperties?.Remove("manage_skills"); } }
+        private bool? _explicitNullValueManageSkills = default!;
+        /// <summary>Whether or not the agent can manage SLA policies</summary>
+        public bool? ManageSlas { get => _explicitNullValueManageSlas; set { _explicitNullValueManageSlas = value; AdditionalData?.Remove("manage_slas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_slas"); else _explicitNullProperties?.Remove("manage_slas"); } }
+        private bool? _explicitNullValueManageSlas = default!;
         /// <summary>Whether or not the agent can manage Zendesk Support apps. Defaults to false for custom roles.</summary>
         public bool? ManageSupportApps { get => _explicitNullValueManageSupportApps; set { _explicitNullValueManageSupportApps = value; AdditionalData?.Remove("manage_support_apps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_support_apps"); else _explicitNullProperties?.Remove("manage_support_apps"); } }
         private bool? _explicitNullValueManageSupportApps = default!;
+        /// <summary>Whether or not the agent can manage suspended tickets</summary>
+        public bool? ManageSuspendedTickets { get => _explicitNullValueManageSuspendedTickets; set { _explicitNullValueManageSuspendedTickets = value; AdditionalData?.Remove("manage_suspended_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_suspended_tickets"); else _explicitNullProperties?.Remove("manage_suspended_tickets"); } }
+        private bool? _explicitNullValueManageSuspendedTickets = default!;
+        /// <summary>Whether or not the agent can manage tasks</summary>
+        public bool? ManageTasks { get => _explicitNullValueManageTasks; set { _explicitNullValueManageTasks = value; AdditionalData?.Remove("manage_tasks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_tasks"); else _explicitNullProperties?.Remove("manage_tasks"); } }
+        private bool? _explicitNullValueManageTasks = default!;
+        /// <summary>What the agent can do with team members. Returned values: &quot;all&quot; (admin roles only), &quot;all-with-self-restriction&quot;, &quot;readonly&quot;, &quot;none&quot;. Writable values on create or update: &quot;all-with-self-restriction&quot;, &quot;readonly&quot;, &quot;none&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ManageTeamMembers { get => _explicitNullValueManageTeamMembers; set { _explicitNullValueManageTeamMembers = value; AdditionalData?.Remove("manage_team_members"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_team_members"); else _explicitNullProperties?.Remove("manage_team_members"); } }
+        private string? _explicitNullValueManageTeamMembers = default!;
+#nullable restore
+#else
+        public string ManageTeamMembers { get => _explicitNullValueManageTeamMembers; set { _explicitNullValueManageTeamMembers = value; AdditionalData?.Remove("manage_team_members"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_team_members"); else _explicitNullProperties?.Remove("manage_team_members"); } }
+        private string _explicitNullValueManageTeamMembers = default!;
+#endif
         /// <summary>Whether or not the agent can create and manage ticket fields</summary>
         public bool? ManageTicketFields { get => _explicitNullValueManageTicketFields; set { _explicitNullValueManageTicketFields = value; AdditionalData?.Remove("manage_ticket_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_ticket_fields"); else _explicitNullProperties?.Remove("manage_ticket_fields"); } }
         private bool? _explicitNullValueManageTicketFields = default!;
@@ -403,8 +536,14 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>Whether or not the agent can mask end user phone numbers</summary>
         public bool? MaskEndUserPhone { get => _explicitNullValueMaskEndUserPhone; set { _explicitNullValueMaskEndUserPhone = value; AdditionalData?.Remove("mask_end_user_phone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mask_end_user_phone"); else _explicitNullProperties?.Remove("mask_end_user_phone"); } }
         private bool? _explicitNullValueMaskEndUserPhone = default!;
+        /// <summary>Whether or not PII is masked in the agent&apos;s ticket comments</summary>
+        public bool? MaskPiiInTicketComments { get => _explicitNullValueMaskPiiInTicketComments; set { _explicitNullValueMaskPiiInTicketComments = value; AdditionalData?.Remove("mask_pii_in_ticket_comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mask_pii_in_ticket_comments"); else _explicitNullProperties?.Remove("mask_pii_in_ticket_comments"); } }
+        private bool? _explicitNullValueMaskPiiInTicketComments = default!;
         /// <summary>Whether or not the agent can moderate forums</summary>
         public bool? ModerateForums { get; private set; }
+        /// <summary>Whether or not the agent can modify AI agent tickets</summary>
+        public bool? ModifyAiAgentTickets { get => _explicitNullValueModifyAiAgentTickets; set { _explicitNullValueModifyAiAgentTickets = value; AdditionalData?.Remove("modify_ai_agent_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modify_ai_agent_tickets"); else _explicitNullProperties?.Remove("modify_ai_agent_tickets"); } }
+        private bool? _explicitNullValueModifyAiAgentTickets = default!;
         /// <summary>Whether or not the agent can modify closed tickets</summary>
         public bool? ModifyClosedTickets { get => _explicitNullValueModifyClosedTickets; set { _explicitNullValueModifyClosedTickets = value; AdditionalData?.Remove("modify_closed_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modify_closed_tickets"); else _explicitNullProperties?.Remove("modify_closed_tickets"); } }
         private bool? _explicitNullValueModifyClosedTickets = default!;
@@ -429,6 +568,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>Whether or not the agent can contribute to side conversations</summary>
         public bool? SideConversationCreate { get => _explicitNullValueSideConversationCreate; set { _explicitNullValueSideConversationCreate = value; AdditionalData?.Remove("side_conversation_create"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("side_conversation_create"); else _explicitNullProperties?.Remove("side_conversation_create"); } }
         private bool? _explicitNullValueSideConversationCreate = default!;
+        /// <summary>Whether or not the agent can take over AI agent tickets</summary>
+        public bool? TakeoverAiAgentTickets { get => _explicitNullValueTakeoverAiAgentTickets; set { _explicitNullValueTakeoverAiAgentTickets = value; AdditionalData?.Remove("takeover_ai_agent_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("takeover_ai_agent_tickets"); else _explicitNullProperties?.Remove("takeover_ai_agent_tickets"); } }
+        private bool? _explicitNullValueTakeoverAiAgentTickets = default!;
         /// <summary>What kind of tickets the agent can access. Allowed values: &quot;all&quot;, &quot;assigned-only&quot;, &quot;within-groups&quot;, &quot;within-groups-and-public-groups&quot;, &quot;within-organization&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -439,6 +581,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string TicketAccess { get => _explicitNullValueTicketAccess; set { _explicitNullValueTicketAccess = value; AdditionalData?.Remove("ticket_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_access"); else _explicitNullProperties?.Remove("ticket_access"); } }
         private string _explicitNullValueTicketAccess = default!;
 #endif
+        /// <summary>Whether or not the agent can bulk edit tickets</summary>
+        public bool? TicketBulkEdit { get => _explicitNullValueTicketBulkEdit; set { _explicitNullValueTicketBulkEdit = value; AdditionalData?.Remove("ticket_bulk_edit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_bulk_edit"); else _explicitNullProperties?.Remove("ticket_bulk_edit"); } }
+        private bool? _explicitNullValueTicketBulkEdit = default!;
         /// <summary>What type of comments the agent can make. Allowed values: &quot;public&quot;, &quot;none&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -458,6 +603,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>Whether or not the agent can merge tickets</summary>
         public bool? TicketMerge { get => _explicitNullValueTicketMerge; set { _explicitNullValueTicketMerge = value; AdditionalData?.Remove("ticket_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_merge"); else _explicitNullProperties?.Remove("ticket_merge"); } }
         private bool? _explicitNullValueTicketMerge = default!;
+        /// <summary>Whether or not the agent can redact ticket comments</summary>
+        public bool? TicketRedaction { get => _explicitNullValueTicketRedaction; set { _explicitNullValueTicketRedaction = value; AdditionalData?.Remove("ticket_redaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_redaction"); else _explicitNullProperties?.Remove("ticket_redaction"); } }
+        private bool? _explicitNullValueTicketRedaction = default!;
         /// <summary>Whether or not the agent can edit ticket tags</summary>
         public bool? TicketTagEditing { get => _explicitNullValueTicketTagEditing; set { _explicitNullValueTicketTagEditing = value; AdditionalData?.Remove("ticket_tag_editing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_tag_editing"); else _explicitNullProperties?.Remove("ticket_tag_editing"); } }
         private bool? _explicitNullValueTicketTagEditing = default!;
@@ -508,9 +656,18 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>Whether or not the agent can view and apply filters to tickets</summary>
         public bool? ViewFilterTickets { get => _explicitNullValueViewFilterTickets; set { _explicitNullValueViewFilterTickets = value; AdditionalData?.Remove("view_filter_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("view_filter_tickets"); else _explicitNullProperties?.Remove("view_filter_tickets"); } }
         private bool? _explicitNullValueViewFilterTickets = default!;
+        /// <summary>Whether or not the agent can view QA insights</summary>
+        public bool? ViewQaInsights { get => _explicitNullValueViewQaInsights; set { _explicitNullValueViewQaInsights = value; AdditionalData?.Remove("view_qa_insights"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("view_qa_insights"); else _explicitNullProperties?.Remove("view_qa_insights"); } }
+        private bool? _explicitNullValueViewQaInsights = default!;
+        /// <summary>Whether or not the agent can view quality scores</summary>
+        public bool? ViewQualityScore { get => _explicitNullValueViewQualityScore; set { _explicitNullValueViewQualityScore = value; AdditionalData?.Remove("view_quality_score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("view_quality_score"); else _explicitNullProperties?.Remove("view_quality_score"); } }
+        private bool? _explicitNullValueViewQualityScore = default!;
         /// <summary>Whether or not the agent can view reduced counts</summary>
         public bool? ViewReducedCount { get => _explicitNullValueViewReducedCount; set { _explicitNullValueViewReducedCount = value; AdditionalData?.Remove("view_reduced_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("view_reduced_count"); else _explicitNullProperties?.Remove("view_reduced_count"); } }
         private bool? _explicitNullValueViewReducedCount = default!;
+        /// <summary>Whether or not the agent can view transaction logs</summary>
+        public bool? ViewTransactionLogs { get => _explicitNullValueViewTransactionLogs; set { _explicitNullValueViewTransactionLogs = value; AdditionalData?.Remove("view_transaction_logs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("view_transaction_logs"); else _explicitNullProperties?.Remove("view_transaction_logs"); } }
+        private bool? _explicitNullValueViewTransactionLogs = default!;
         /// <summary>Whether or not the agent can answer and place calls to end users</summary>
         public bool? VoiceAccess { get => _explicitNullValueVoiceAccess; set { _explicitNullValueVoiceAccess = value; AdditionalData?.Remove("voice_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("voice_access"); else _explicitNullProperties?.Remove("voice_access"); } }
         private bool? _explicitNullValueVoiceAccess = default!;
@@ -540,32 +697,38 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(76)
+            return new Dictionary<string, Action<IParseNode>>(99)
             {
+                { "account_scoped_end_users_access", n => { AccountScopedEndUsersAccess = n.GetBoolValue(); } },
                 { "actions_access", n => { ActionsAccess = n.GetStringValue(); } },
                 { "ai_agents", n => { AiAgents = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectAiAgents>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectAiAgents.CreateFromDiscriminatorValue); } },
                 { "analytics", n => { Analytics = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectAnalytics>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectAnalytics.CreateFromDiscriminatorValue); } },
                 { "assign_agent_statuses", n => { AssignAgentStatuses = n.GetBoolValue(); } },
+                { "assign_tickets_to_any_brand", n => { AssignTicketsToAnyBrand = n.GetBoolValue(); } },
                 { "assign_tickets_to_any_group", n => { AssignTicketsToAnyGroup = n.GetBoolValue(); } },
                 { "brands_ticket_access", n => { BrandsTicketAccess = n.GetStringValue(); } },
                 { "capacity_rules_access", n => { CapacityRulesAccess = n.GetStringValue(); } },
                 { "change_management_access", n => { ChangeManagementAccess = n.GetStringValue(); } },
                 { "chat_access", n => { ChatAccess = n.GetBoolValue(); } },
+                { "custom_objects", n => { CustomObjects = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectCustomObjectsProperty>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectCustomObjectsProperty.CreateFromDiscriminatorValue); } },
                 { "delete_brands", n => { DeleteBrands = n.GetBoolValue(); } },
                 { "end_user_list_access", n => { EndUserListAccess = n.GetStringValue(); } },
                 { "end_user_profile_access", n => { EndUserProfileAccess = n.GetStringValue(); } },
                 { "execute_it_asset_management_actions", n => { ExecuteItAssetManagementActions = n.GetBoolValue(); } },
                 { "explore_access", n => { ExploreAccess = n.GetStringValue(); } },
+                { "explore_reports", n => { ExploreReports = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectExploreReports>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectExploreReports.CreateFromDiscriminatorValue); } },
                 { "export_views", n => { ExportViews = n.GetBoolValue(); } },
                 { "forum_access", n => { ForumAccess = n.GetStringValue(); } },
                 { "forum_access_restricted_content", n => { ForumAccessRestrictedContent = n.GetBoolValue(); } },
                 { "group_access", n => { GroupAccess = n.GetBoolValue(); } },
                 { "groups_ticket_access", n => { GroupsTicketAccess = n.GetStringValue(); } },
-                { "it_asset_management_access", n => { ItAssetManagementAccess = n.GetBoolValue(); } },
+                { "it_asset_management_access", n => { ItAssetManagementAccess = n.GetStringValue(); } },
                 { "light_agent", n => { LightAgent = n.GetBoolValue(); } },
                 { "macro_access", n => { MacroAccess = n.GetStringValue(); } },
+                { "manage_action_flows", n => { var parsed = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectManageActionFlows>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueManageActionFlows = default; _explicitNullProperties?.Remove("manage_action_flows"); AdditionalData["manage_action_flows"] = unknown; } else { ManageActionFlows = parsed; AdditionalData.Remove("manage_action_flows"); } } },
                 { "manage_api_credentials", n => { ManageApiCredentials = n.GetBoolValue(); } },
                 { "manage_approval_requests", n => { ManageApprovalRequests = n.GetBoolValue(); } },
+                { "manage_automations", n => { ManageAutomations = n.GetBoolValue(); } },
                 { "manage_brands", n => { ManageBrands = n.GetStringValue(); } },
                 { "manage_business_rules", n => { ManageBusinessRules = n.GetBoolValue(); } },
                 { "manage_change_management_configuration", n => { ManageChangeManagementConfiguration = n.GetBoolValue(); } },
@@ -575,12 +738,21 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
                 { "manage_end_user_settings", n => { ManageEndUserSettings = n.GetBoolValue(); } },
                 { "manage_extensions_and_channels", n => { ManageExtensionsAndChannels = n.GetBoolValue(); } },
                 { "manage_facebook", n => { ManageFacebook = n.GetBoolValue(); } },
-                { "manage_ip_bans", n => { ManageIpBans = n.GetBoolValue(); } },
+                { "manage_group_memberships", n => { ManageGroupMemberships = n.GetBoolValue(); } },
+                { "manage_groups", n => { ManageGroups = n.GetBoolValue(); } },
+                { "manage_ip_bans", n => { ManageIpBans = n.GetStringValue(); } },
                 { "manage_it_asset_configuration", n => { ManageItAssetConfiguration = n.GetBoolValue(); } },
                 { "manage_macro_content_suggestions", n => { ManageMacroContentSuggestions = n.GetBoolValue(); } },
                 { "manage_malicious_attachments", n => { ManageMaliciousAttachments = n.GetBoolValue(); } },
                 { "manage_organization_fields", n => { ManageOrganizationFields = n.GetBoolValue(); } },
+                { "manage_organizations", n => { ManageOrganizations = n.GetBoolValue(); } },
+                { "manage_roles", n => { ManageRoles = n.GetStringValue(); } },
+                { "manage_skills", n => { ManageSkills = n.GetBoolValue(); } },
+                { "manage_slas", n => { ManageSlas = n.GetBoolValue(); } },
                 { "manage_support_apps", n => { ManageSupportApps = n.GetBoolValue(); } },
+                { "manage_suspended_tickets", n => { ManageSuspendedTickets = n.GetBoolValue(); } },
+                { "manage_tasks", n => { ManageTasks = n.GetBoolValue(); } },
+                { "manage_team_members", n => { ManageTeamMembers = n.GetStringValue(); } },
                 { "manage_ticket_fields", n => { ManageTicketFields = n.GetBoolValue(); } },
                 { "manage_ticket_forms", n => { ManageTicketForms = n.GetBoolValue(); } },
                 { "manage_ticket_settings", n => { ManageTicketSettings = n.GetBoolValue(); } },
@@ -591,18 +763,23 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
                 { "mask_end_user_email", n => { MaskEndUserEmail = n.GetBoolValue(); } },
                 { "mask_end_user_name", n => { MaskEndUserName = n.GetBoolValue(); } },
                 { "mask_end_user_phone", n => { MaskEndUserPhone = n.GetBoolValue(); } },
+                { "mask_pii_in_ticket_comments", n => { MaskPiiInTicketComments = n.GetBoolValue(); } },
                 { "moderate_forums", n => { ModerateForums = n.GetBoolValue(); } },
+                { "modify_ai_agent_tickets", n => { ModifyAiAgentTickets = n.GetBoolValue(); } },
                 { "modify_closed_tickets", n => { ModifyClosedTickets = n.GetBoolValue(); } },
                 { "organization_editing", n => { OrganizationEditing = n.GetBoolValue(); } },
                 { "organization_notes_editing", n => { OrganizationNotesEditing = n.GetBoolValue(); } },
                 { "read_macro_content_suggestions", n => { ReadMacroContentSuggestions = n.GetBoolValue(); } },
                 { "report_access", n => { ReportAccess = n.GetStringValue(); } },
                 { "side_conversation_create", n => { SideConversationCreate = n.GetBoolValue(); } },
+                { "takeover_ai_agent_tickets", n => { TakeoverAiAgentTickets = n.GetBoolValue(); } },
                 { "ticket_access", n => { TicketAccess = n.GetStringValue(); } },
+                { "ticket_bulk_edit", n => { TicketBulkEdit = n.GetBoolValue(); } },
                 { "ticket_comment_access", n => { TicketCommentAccess = n.GetStringValue(); } },
                 { "ticket_deletion", n => { TicketDeletion = n.GetBoolValue(); } },
                 { "ticket_editing", n => { TicketEditing = n.GetBoolValue(); } },
                 { "ticket_merge", n => { TicketMerge = n.GetBoolValue(); } },
+                { "ticket_redaction", n => { TicketRedaction = n.GetBoolValue(); } },
                 { "ticket_tag_editing", n => { TicketTagEditing = n.GetBoolValue(); } },
                 { "twitter_search_access", n => { TwitterSearchAccess = n.GetBoolValue(); } },
                 { "update_user_own_alias", n => { UpdateUserOwnAlias = n.GetBoolValue(); } },
@@ -615,7 +792,10 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
                 { "view_audit_logs", n => { ViewAuditLogs = n.GetBoolValue(); } },
                 { "view_deleted_tickets", n => { ViewDeletedTickets = n.GetBoolValue(); } },
                 { "view_filter_tickets", n => { ViewFilterTickets = n.GetBoolValue(); } },
+                { "view_qa_insights", n => { ViewQaInsights = n.GetBoolValue(); } },
+                { "view_quality_score", n => { ViewQualityScore = n.GetBoolValue(); } },
                 { "view_reduced_count", n => { ViewReducedCount = n.GetBoolValue(); } },
+                { "view_transaction_logs", n => { ViewTransactionLogs = n.GetBoolValue(); } },
                 { "voice_access", n => { VoiceAccess = n.GetBoolValue(); } },
                 { "voice_dashboard_access", n => { VoiceDashboardAccess = n.GetBoolValue(); } },
             };
@@ -627,26 +807,32 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("account_scoped_end_users_access", AccountScopedEndUsersAccess);
             writer.WriteStringValue("actions_access", ActionsAccess);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectAiAgents>("ai_agents", AiAgents);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectAnalytics>("analytics", Analytics);
             writer.WriteBoolValue("assign_agent_statuses", AssignAgentStatuses);
+            writer.WriteBoolValue("assign_tickets_to_any_brand", AssignTicketsToAnyBrand);
             writer.WriteStringValue("brands_ticket_access", BrandsTicketAccess);
             writer.WriteStringValue("capacity_rules_access", CapacityRulesAccess);
             writer.WriteStringValue("change_management_access", ChangeManagementAccess);
+            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectCustomObjectsProperty>("custom_objects", CustomObjects);
             writer.WriteBoolValue("delete_brands", DeleteBrands);
             writer.WriteStringValue("end_user_list_access", EndUserListAccess);
             writer.WriteStringValue("end_user_profile_access", EndUserProfileAccess);
             writer.WriteBoolValue("execute_it_asset_management_actions", ExecuteItAssetManagementActions);
             writer.WriteStringValue("explore_access", ExploreAccess);
+            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectExploreReports>("explore_reports", ExploreReports);
             writer.WriteBoolValue("export_views", ExportViews);
             writer.WriteStringValue("forum_access", ForumAccess);
             writer.WriteBoolValue("forum_access_restricted_content", ForumAccessRestrictedContent);
             writer.WriteStringValue("groups_ticket_access", GroupsTicketAccess);
-            writer.WriteBoolValue("it_asset_management_access", ItAssetManagementAccess);
+            writer.WriteStringValue("it_asset_management_access", ItAssetManagementAccess);
             writer.WriteStringValue("macro_access", MacroAccess);
+            writer.WriteEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectManageActionFlows>("manage_action_flows", ManageActionFlows);
             writer.WriteBoolValue("manage_api_credentials", ManageApiCredentials);
             writer.WriteBoolValue("manage_approval_requests", ManageApprovalRequests);
+            writer.WriteBoolValue("manage_automations", ManageAutomations);
             writer.WriteStringValue("manage_brands", ManageBrands);
             writer.WriteBoolValue("manage_business_rules", ManageBusinessRules);
             writer.WriteBoolValue("manage_change_management_configuration", ManageChangeManagementConfiguration);
@@ -656,12 +842,21 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteBoolValue("manage_end_user_settings", ManageEndUserSettings);
             writer.WriteBoolValue("manage_extensions_and_channels", ManageExtensionsAndChannels);
             writer.WriteBoolValue("manage_facebook", ManageFacebook);
-            writer.WriteBoolValue("manage_ip_bans", ManageIpBans);
+            writer.WriteBoolValue("manage_group_memberships", ManageGroupMemberships);
+            writer.WriteBoolValue("manage_groups", ManageGroups);
+            writer.WriteStringValue("manage_ip_bans", ManageIpBans);
             writer.WriteBoolValue("manage_it_asset_configuration", ManageItAssetConfiguration);
             writer.WriteBoolValue("manage_macro_content_suggestions", ManageMacroContentSuggestions);
             writer.WriteBoolValue("manage_malicious_attachments", ManageMaliciousAttachments);
             writer.WriteBoolValue("manage_organization_fields", ManageOrganizationFields);
+            writer.WriteBoolValue("manage_organizations", ManageOrganizations);
+            writer.WriteStringValue("manage_roles", ManageRoles);
+            writer.WriteBoolValue("manage_skills", ManageSkills);
+            writer.WriteBoolValue("manage_slas", ManageSlas);
             writer.WriteBoolValue("manage_support_apps", ManageSupportApps);
+            writer.WriteBoolValue("manage_suspended_tickets", ManageSuspendedTickets);
+            writer.WriteBoolValue("manage_tasks", ManageTasks);
+            writer.WriteStringValue("manage_team_members", ManageTeamMembers);
             writer.WriteBoolValue("manage_ticket_fields", ManageTicketFields);
             writer.WriteBoolValue("manage_ticket_forms", ManageTicketForms);
             writer.WriteBoolValue("manage_ticket_settings", ManageTicketSettings);
@@ -672,16 +867,21 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteBoolValue("mask_end_user_email", MaskEndUserEmail);
             writer.WriteBoolValue("mask_end_user_name", MaskEndUserName);
             writer.WriteBoolValue("mask_end_user_phone", MaskEndUserPhone);
+            writer.WriteBoolValue("mask_pii_in_ticket_comments", MaskPiiInTicketComments);
+            writer.WriteBoolValue("modify_ai_agent_tickets", ModifyAiAgentTickets);
             writer.WriteBoolValue("modify_closed_tickets", ModifyClosedTickets);
             writer.WriteBoolValue("organization_editing", OrganizationEditing);
             writer.WriteBoolValue("read_macro_content_suggestions", ReadMacroContentSuggestions);
             writer.WriteStringValue("report_access", ReportAccess);
             writer.WriteBoolValue("side_conversation_create", SideConversationCreate);
+            writer.WriteBoolValue("takeover_ai_agent_tickets", TakeoverAiAgentTickets);
             writer.WriteStringValue("ticket_access", TicketAccess);
+            writer.WriteBoolValue("ticket_bulk_edit", TicketBulkEdit);
             writer.WriteStringValue("ticket_comment_access", TicketCommentAccess);
             writer.WriteBoolValue("ticket_deletion", TicketDeletion);
             writer.WriteBoolValue("ticket_editing", TicketEditing);
             writer.WriteBoolValue("ticket_merge", TicketMerge);
+            writer.WriteBoolValue("ticket_redaction", TicketRedaction);
             writer.WriteBoolValue("ticket_tag_editing", TicketTagEditing);
             writer.WriteBoolValue("twitter_search_access", TwitterSearchAccess);
             writer.WriteBoolValue("update_user_own_alias", UpdateUserOwnAlias);
@@ -694,7 +894,10 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteBoolValue("view_audit_logs", ViewAuditLogs);
             writer.WriteBoolValue("view_deleted_tickets", ViewDeletedTickets);
             writer.WriteBoolValue("view_filter_tickets", ViewFilterTickets);
+            writer.WriteBoolValue("view_qa_insights", ViewQaInsights);
+            writer.WriteBoolValue("view_quality_score", ViewQualityScore);
             writer.WriteBoolValue("view_reduced_count", ViewReducedCount);
+            writer.WriteBoolValue("view_transaction_logs", ViewTransactionLogs);
             writer.WriteBoolValue("voice_access", VoiceAccess);
             writer.WriteBoolValue("voice_dashboard_access", VoiceDashboardAccess);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

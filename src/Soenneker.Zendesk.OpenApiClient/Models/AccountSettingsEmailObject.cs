@@ -105,7 +105,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>The gmail_actions property</summary>
         public bool? GmailActions { get => _explicitNullValueGmailActions; set { _explicitNullValueGmailActions = value; AdditionalData?.Remove("gmail_actions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gmail_actions"); else _explicitNullProperties?.Remove("gmail_actions"); } }
         private bool? _explicitNullValueGmailActions = default!;
-        /// <summary>Whether Gmail messages that cannot be delivered via Gmail are retried via SMTP</summary>
+        /// <summary>Enables Gmail fallback. If Gmail can&apos;t deliver an email, Zendesk tries to send it through Zendesk mail servers instead. The sender address may change depending on the email address and domain authentication settings.</summary>
         public bool? GmailFallbackEnabled { get => _explicitNullValueGmailFallbackEnabled; set { _explicitNullValueGmailFallbackEnabled = value; AdditionalData?.Remove("gmail_fallback_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gmail_fallback_enabled"); else _explicitNullProperties?.Remove("gmail_fallback_enabled"); } }
         private bool? _explicitNullValueGmailFallbackEnabled = default!;
         /// <summary>The html_mail_template property</summary>

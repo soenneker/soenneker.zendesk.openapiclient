@@ -6,7 +6,6 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Autocomplete;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Count;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Item;
-using Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Search;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Show_by_unique_identifier;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Update_by_unique_identifier;
 using Soenneker.Zendesk.OpenApiClient.Models;
@@ -32,11 +31,6 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Count.CountRequestBuilder Count
         {
             get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Count.CountRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The search property</summary>
-        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Search.SearchRequestBuilder Search
-        {
-            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Search.SearchRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The show_by_unique_identifier property</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Records.Show_by_unique_identifier.Show_by_unique_identifierRequestBuilder Show_by_unique_identifier

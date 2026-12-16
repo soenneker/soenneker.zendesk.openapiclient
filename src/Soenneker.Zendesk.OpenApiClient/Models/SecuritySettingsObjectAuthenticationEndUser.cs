@@ -35,8 +35,14 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("security_policy_name") is { } nullNodeSecurityPolicyName && nullNodeSecurityPolicyName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecurityPolicyName = null;
             if (parseNode.GetChildNode("sso_auto_redirect") is null) { _explicitNullValueSsoAutoRedirect = default!; _explicitNullProperties?.Remove("sso_auto_redirect"); }
             else if (parseNode.GetChildNode("sso_auto_redirect") is { } nullNodeSsoAutoRedirect && nullNodeSsoAutoRedirect.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SsoAutoRedirect = null;
+            if (parseNode.GetChildNode("two_factor_allowed_frequency") is null) { _explicitNullValueTwoFactorAllowedFrequency = default!; _explicitNullProperties?.Remove("two_factor_allowed_frequency"); }
+            else if (parseNode.GetChildNode("two_factor_allowed_frequency") is { } nullNodeTwoFactorAllowedFrequency && nullNodeTwoFactorAllowedFrequency.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwoFactorAllowedFrequency = null;
+            if (parseNode.GetChildNode("two_factor_allowed_methods") is null) { _explicitNullValueTwoFactorAllowedMethods = default!; _explicitNullProperties?.Remove("two_factor_allowed_methods"); }
+            else if (parseNode.GetChildNode("two_factor_allowed_methods") is { } nullNodeTwoFactorAllowedMethods && nullNodeTwoFactorAllowedMethods.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwoFactorAllowedMethods = null;
             if (parseNode.GetChildNode("two_factor_enforce") is null) { _explicitNullValueTwoFactorEnforce = default!; _explicitNullProperties?.Remove("two_factor_enforce"); }
             else if (parseNode.GetChildNode("two_factor_enforce") is { } nullNodeTwoFactorEnforce && nullNodeTwoFactorEnforce.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwoFactorEnforce = null;
+            if (parseNode.GetChildNode("two_factor_restrict_to_primary_email") is null) { _explicitNullValueTwoFactorRestrictToPrimaryEmail = default!; _explicitNullProperties?.Remove("two_factor_restrict_to_primary_email"); }
+            else if (parseNode.GetChildNode("two_factor_restrict_to_primary_email") is { } nullNodeTwoFactorRestrictToPrimaryEmail && nullNodeTwoFactorRestrictToPrimaryEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwoFactorRestrictToPrimaryEmail = null;
             if (parseNode.GetChildNode("zendesk_login") is null) { _explicitNullValueZendeskLogin = default!; _explicitNullProperties?.Remove("zendesk_login"); }
             else if (parseNode.GetChildNode("zendesk_login") is { } nullNodeZendeskLogin && nullNodeZendeskLogin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ZendeskLogin = null;
         }
@@ -72,14 +78,37 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public long? SecurityPolicyId { get => _explicitNullValueSecurityPolicyId; set { _explicitNullValueSecurityPolicyId = value; AdditionalData?.Remove("security_policy_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_policy_id"); else _explicitNullProperties?.Remove("security_policy_id"); } }
         private long? _explicitNullValueSecurityPolicyId = default!;
         /// <summary>The security_policy_name property</summary>
-        public global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName? SecurityPolicyName { get => _explicitNullValueSecurityPolicyName; set { _explicitNullValueSecurityPolicyName = value; AdditionalData?.Remove("security_policy_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_policy_name"); else _explicitNullProperties?.Remove("security_policy_name"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName? _explicitNullValueSecurityPolicyName = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationEndUserSecurityPolicyName? SecurityPolicyName { get => _explicitNullValueSecurityPolicyName; set { _explicitNullValueSecurityPolicyName = value; AdditionalData?.Remove("security_policy_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_policy_name"); else _explicitNullProperties?.Remove("security_policy_name"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationEndUserSecurityPolicyName? _explicitNullValueSecurityPolicyName = default!;
         /// <summary>The sso_auto_redirect property</summary>
         public bool? SsoAutoRedirect { get => _explicitNullValueSsoAutoRedirect; set { _explicitNullValueSsoAutoRedirect = value; AdditionalData?.Remove("sso_auto_redirect"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sso_auto_redirect"); else _explicitNullProperties?.Remove("sso_auto_redirect"); } }
         private bool? _explicitNullValueSsoAutoRedirect = default!;
+        /// <summary>How often end users are prompted for two-factor authentication.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TwoFactorAllowedFrequency { get => _explicitNullValueTwoFactorAllowedFrequency; set { _explicitNullValueTwoFactorAllowedFrequency = value; AdditionalData?.Remove("two_factor_allowed_frequency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_allowed_frequency"); else _explicitNullProperties?.Remove("two_factor_allowed_frequency"); } }
+        private string? _explicitNullValueTwoFactorAllowedFrequency = default!;
+#nullable restore
+#else
+        public string TwoFactorAllowedFrequency { get => _explicitNullValueTwoFactorAllowedFrequency; set { _explicitNullValueTwoFactorAllowedFrequency = value; AdditionalData?.Remove("two_factor_allowed_frequency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_allowed_frequency"); else _explicitNullProperties?.Remove("two_factor_allowed_frequency"); } }
+        private string _explicitNullValueTwoFactorAllowedFrequency = default!;
+#endif
+        /// <summary>Allowed two-factor authentication methods for end users.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? TwoFactorAllowedMethods { get => _explicitNullValueTwoFactorAllowedMethods; set { _explicitNullValueTwoFactorAllowedMethods = value; AdditionalData?.Remove("two_factor_allowed_methods"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_allowed_methods"); else _explicitNullProperties?.Remove("two_factor_allowed_methods"); } }
+        private List<string>? _explicitNullValueTwoFactorAllowedMethods = default!;
+#nullable restore
+#else
+        public List<string> TwoFactorAllowedMethods { get => _explicitNullValueTwoFactorAllowedMethods; set { _explicitNullValueTwoFactorAllowedMethods = value; AdditionalData?.Remove("two_factor_allowed_methods"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_allowed_methods"); else _explicitNullProperties?.Remove("two_factor_allowed_methods"); } }
+        private List<string> _explicitNullValueTwoFactorAllowedMethods = default!;
+#endif
         /// <summary>The two_factor_enforce property</summary>
         public bool? TwoFactorEnforce { get => _explicitNullValueTwoFactorEnforce; set { _explicitNullValueTwoFactorEnforce = value; AdditionalData?.Remove("two_factor_enforce"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_enforce"); else _explicitNullProperties?.Remove("two_factor_enforce"); } }
         private bool? _explicitNullValueTwoFactorEnforce = default!;
+        /// <summary>Whether email two-factor authentication is restricted to the primary email address.</summary>
+        public bool? TwoFactorRestrictToPrimaryEmail { get => _explicitNullValueTwoFactorRestrictToPrimaryEmail; set { _explicitNullValueTwoFactorRestrictToPrimaryEmail = value; AdditionalData?.Remove("two_factor_restrict_to_primary_email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_restrict_to_primary_email"); else _explicitNullProperties?.Remove("two_factor_restrict_to_primary_email"); } }
+        private bool? _explicitNullValueTwoFactorRestrictToPrimaryEmail = default!;
         /// <summary>The zendesk_login property</summary>
         public bool? ZendeskLogin { get => _explicitNullValueZendeskLogin; set { _explicitNullValueZendeskLogin = value; AdditionalData?.Remove("zendesk_login"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("zendesk_login"); else _explicitNullProperties?.Remove("zendesk_login"); } }
         private bool? _explicitNullValueZendeskLogin = default!;
@@ -106,7 +135,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "enforce_sso", n => { EnforceSso = n.GetBoolValue(); } },
                 { "facebook_login", n => { FacebookLogin = n.GetBoolValue(); } },
@@ -115,9 +144,12 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
                 { "primary_external_auth", n => { PrimaryExternalAuth = n.GetStringValue(); } },
                 { "remote_login", n => { RemoteLogin = n.GetBoolValue(); } },
                 { "security_policy_id", n => { SecurityPolicyId = n.GetLongValue(); } },
-                { "security_policy_name", n => { var parsed = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecurityPolicyName = default; _explicitNullProperties?.Remove("security_policy_name"); AdditionalData["security_policy_name"] = unknown; } else { SecurityPolicyName = parsed; AdditionalData.Remove("security_policy_name"); } } },
+                { "security_policy_name", n => { var parsed = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationEndUserSecurityPolicyName>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecurityPolicyName = default; _explicitNullProperties?.Remove("security_policy_name"); AdditionalData["security_policy_name"] = unknown; } else { SecurityPolicyName = parsed; AdditionalData.Remove("security_policy_name"); } } },
                 { "sso_auto_redirect", n => { SsoAutoRedirect = n.GetBoolValue(); } },
+                { "two_factor_allowed_frequency", n => { TwoFactorAllowedFrequency = n.GetStringValue(); } },
+                { "two_factor_allowed_methods", n => { TwoFactorAllowedMethods = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "two_factor_enforce", n => { TwoFactorEnforce = n.GetBoolValue(); } },
+                { "two_factor_restrict_to_primary_email", n => { TwoFactorRestrictToPrimaryEmail = n.GetBoolValue(); } },
                 { "zendesk_login", n => { ZendeskLogin = n.GetBoolValue(); } },
             };
         }
@@ -135,9 +167,12 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteStringValue("primary_external_auth", PrimaryExternalAuth);
             writer.WriteBoolValue("remote_login", RemoteLogin);
             writer.WriteLongValue("security_policy_id", SecurityPolicyId);
-            writer.WriteEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.RoleAuthenticationObjectSecurityPolicyName>("security_policy_name", SecurityPolicyName);
+            writer.WriteEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.SecuritySettingsObjectAuthenticationEndUserSecurityPolicyName>("security_policy_name", SecurityPolicyName);
             writer.WriteBoolValue("sso_auto_redirect", SsoAutoRedirect);
+            writer.WriteStringValue("two_factor_allowed_frequency", TwoFactorAllowedFrequency);
+            writer.WriteCollectionOfPrimitiveValues<string>("two_factor_allowed_methods", TwoFactorAllowedMethods);
             writer.WriteBoolValue("two_factor_enforce", TwoFactorEnforce);
+            writer.WriteBoolValue("two_factor_restrict_to_primary_email", TwoFactorRestrictToPrimaryEmail);
             writer.WriteBoolValue("zendesk_login", ZendeskLogin);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -50,15 +50,15 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string Message { get => _explicitNullValueMessage; set { _explicitNullValueMessage = value; AdditionalData?.Remove("message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message"); else _explicitNullProperties?.Remove("message"); } }
         private string _explicitNullValueMessage = default!;
 #endif
-        /// <summary>Slack rich-text blocks for the message. Only used when `via` is `SLACK`</summary>
+        /// <summary>Slack rich-text blocks for the message, in [Slack&apos;s block kit format](https://api.slack.com/reference/block-kit/blocks). Only used when `via` is `SLACK`; only the first block is rendered. Blocks are passed through as sent, so each block carries whatever properties the block type defines</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Raw { get => _explicitNullValueRaw; set { _explicitNullValueRaw = value; AdditionalData?.Remove("raw"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw"); else _explicitNullProperties?.Remove("raw"); } }
-        private UntypedNode? _explicitNullValueRaw = default!;
+        public List<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestRawItem>? Raw { get => _explicitNullValueRaw; set { _explicitNullValueRaw = value; AdditionalData?.Remove("raw"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw"); else _explicitNullProperties?.Remove("raw"); } }
+        private List<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestRawItem>? _explicitNullValueRaw = default!;
 #nullable restore
 #else
-        public UntypedNode Raw { get => _explicitNullValueRaw; set { _explicitNullValueRaw = value; AdditionalData?.Remove("raw"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw"); else _explicitNullProperties?.Remove("raw"); } }
-        private UntypedNode _explicitNullValueRaw = default!;
+        public List<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestRawItem> Raw { get => _explicitNullValueRaw; set { _explicitNullValueRaw = value; AdditionalData?.Remove("raw"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw"); else _explicitNullProperties?.Remove("raw"); } }
+        private List<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestRawItem> _explicitNullValueRaw = default!;
 #endif
         /// <summary>The channel the message is sent through. Defaults to `SUPPORT` when omitted or blank</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestVia? Via { get => _explicitNullValueVia; set { _explicitNullValueVia = value; AdditionalData?.Remove("via"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("via"); else _explicitNullProperties?.Remove("via"); } }
@@ -90,7 +90,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             {
                 { "approval_request_id", n => { ApprovalRequestId = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
-                { "raw", n => { Raw = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "raw", n => { Raw = n.GetCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestRawItem>(global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestRawItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "via", n => { var parsed = (n.GetStringValue() == "" ? global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestVia.EmptyString : n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestVia>()); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueVia = default; _explicitNullProperties?.Remove("via"); AdditionalData["via"] = unknown; } else { Via = parsed; AdditionalData.Remove("via"); } } },
             };
         }
@@ -103,7 +103,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("approval_request_id", ApprovalRequestId);
             writer.WriteStringValue("message", Message);
-            writer.WriteObjectValue<UntypedNode>("raw", Raw);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestRawItem>("raw", Raw);
             writer.WriteEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.CreateApprovalClarificationFlowMessageRequestVia>("via", Via);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

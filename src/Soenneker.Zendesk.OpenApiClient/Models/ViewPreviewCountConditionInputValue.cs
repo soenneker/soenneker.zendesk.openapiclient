@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Zendesk.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="long"/>, <see cref="string"/>, List&lt;global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem&gt;
+    /// Composed type wrapper for classes <see cref="long"/>, <see cref="string"/>, List&lt;global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem&gt;
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ViewPreviewCountConditionInputValue : IComposedTypeWrapper, IParsable
@@ -20,6 +20,14 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 
         /// <summary>Composed type representation for type <see cref="long"/></summary>
         public long? Int64 { get; set; }
+        /// <summary>Composed type representation for type List&lt;global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem&gt;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem>? ResourceCollectionViewDefinitionOutputColumnsItem { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem> ResourceCollectionViewDefinitionOutputColumnsItem { get; set; }
+#endif
         /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -27,14 +35,6 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #nullable restore
 #else
         public string String { get; set; }
-#endif
-        /// <summary>Composed type representation for type List&lt;global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem&gt;</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem>? ViewOutputInputColumnsItem { get; set; }
-#nullable restore
-#else
-        public List<global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem> ViewOutputInputColumnsItem { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -54,13 +54,13 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             {
                 result.String = stringValue;
             }
-            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema11510(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem>(global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem> viewOutputInputColumnsItemValue)
+            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7797(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem>(global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem> resourceCollectionViewDefinitionOutputColumnsItemValue)
             {
-                result.ViewOutputInputColumnsItem = viewOutputInputColumnsItemValue;
+                result.ResourceCollectionViewDefinitionOutputColumnsItem = resourceCollectionViewDefinitionOutputColumnsItemValue;
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            if (result.Int64 == null && result.String == null && result.ViewOutputInputColumnsItem == null) result.UnrecognizedValue = unionPayload;
+            if (result.Int64 == null && result.ResourceCollectionViewDefinitionOutputColumnsItem == null && result.String == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -80,7 +80,7 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (Int64 == null && String == null && ViewOutputInputColumnsItem == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (Int64 == null && ResourceCollectionViewDefinitionOutputColumnsItem == null && String == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(Int64 != null)
@@ -91,9 +91,9 @@ return result;
             {
                 writer.WriteStringValue(null, String);
             }
-            else if(ViewOutputInputColumnsItem != null)
+            else if(ResourceCollectionViewDefinitionOutputColumnsItem != null)
             {
-                writer.WriteCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.ViewOutputInputColumnsItem>(null, ViewOutputInputColumnsItem);
+                writer.WriteCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.ResourceCollectionViewDefinitionOutputColumnsItem>(null, ResourceCollectionViewDefinitionOutputColumnsItem);
             }
         }
     }

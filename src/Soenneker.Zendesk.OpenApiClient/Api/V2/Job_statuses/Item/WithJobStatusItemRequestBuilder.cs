@@ -34,7 +34,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Job_statuses.Item
         {
         }
         /// <summary>
-        /// Shows the status of a background job. User-migration jobs additionallyreturn migration preview, execution, or validation results. Existing jobformats are unchanged. Prefer the polling URL returned when work is accepted,and inspect result items as well as the outer job status.#### Allowed For:* Agents
+        /// Shows the status of a background job.#### Allowed For:* Agents
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Zendesk.OpenApiClient.Models.ShowJobStatus200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Job_statuses.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Zendesk.OpenApiClient.Models.ShowJobStatus200Response>(requestInfo, global::Soenneker.Zendesk.OpenApiClient.Models.ShowJobStatus200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Shows the status of a background job. User-migration jobs additionallyreturn migration preview, execution, or validation results. Existing jobformats are unchanged. Prefer the polling URL returned when work is accepted,and inspect result items as well as the outer job status.#### Allowed For:* Agents
+        /// Shows the status of a background job.#### Allowed For:* Agents
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

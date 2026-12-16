@@ -117,15 +117,15 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string RegexpForValidation { get => _explicitNullValueRegexpForValidation; set { _explicitNullValueRegexpForValidation = value; AdditionalData?.Remove("regexp_for_validation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regexp_for_validation"); else _explicitNullProperties?.Remove("regexp_for_validation"); } }
         private string _explicitNullValueRegexpForValidation = default!;
 #endif
-        /// <summary>A filter definition that allows your autocomplete to filter down results</summary>
+        /// <summary>A filter definition that allows your autocomplete to filter down results. Present for lookup fields only, and only when a filter is configured on the field</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Zendesk.OpenApiClient.Models.UserFieldObjectRelationshipFilter? RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.UserFieldObjectRelationshipFilter? _explicitNullValueRelationshipFilter = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter? RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter? _explicitNullValueRelationshipFilter = default!;
 #nullable restore
 #else
-        public global::Soenneker.Zendesk.OpenApiClient.Models.UserFieldObjectRelationshipFilter RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.UserFieldObjectRelationshipFilter _explicitNullValueRelationshipFilter = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter _explicitNullValueRelationshipFilter = default!;
 #endif
         /// <summary>A representation of what type of object the field references. Options are &quot;zen:user&quot;, &quot;zen:organization&quot;, &quot;zen:ticket&quot;, and &quot;zen:custom_object:{key}&quot; where key is a custom object key. For example &quot;zen:custom_object:apartment&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -214,7 +214,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
                 { "raw_description", n => { RawDescription = n.GetStringValue(); } },
                 { "raw_title", n => { RawTitle = n.GetStringValue(); } },
                 { "regexp_for_validation", n => { RegexpForValidation = n.GetStringValue(); } },
-                { "relationship_filter", n => { RelationshipFilter = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.UserFieldObjectRelationshipFilter>(global::Soenneker.Zendesk.OpenApiClient.Models.UserFieldObjectRelationshipFilter.CreateFromDiscriminatorValue); } },
+                { "relationship_filter", n => { RelationshipFilter = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter.CreateFromDiscriminatorValue); } },
                 { "relationship_target_type", n => { RelationshipTargetType = n.GetStringValue(); } },
                 { "system", n => { System = n.GetBoolValue(); } },
                 { "tag", n => { Tag = n.GetStringValue(); } },
@@ -239,7 +239,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteStringValue("raw_description", RawDescription);
             writer.WriteStringValue("raw_title", RawTitle);
             writer.WriteStringValue("regexp_for_validation", RegexpForValidation);
-            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.UserFieldObjectRelationshipFilter>("relationship_filter", RelationshipFilter);
+            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter>("relationship_filter", RelationshipFilter);
             writer.WriteStringValue("relationship_target_type", RelationshipTargetType);
             writer.WriteStringValue("tag", Tag);
             writer.WriteStringValue("title", Title);

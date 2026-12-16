@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations.Accessible;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations.Autocomplete;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations.Count;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations.Create_many;
@@ -26,6 +27,11 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrganizationsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The accessible property</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations.Accessible.AccessibleRequestBuilder Accessible
+        {
+            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations.Accessible.AccessibleRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The autocomplete property</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Organizations.Autocomplete.AutocompleteRequestBuilder Autocomplete
         {

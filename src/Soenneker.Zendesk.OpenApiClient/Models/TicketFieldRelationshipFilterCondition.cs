@@ -38,7 +38,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string Field { get => _explicitNullValueField; set { _explicitNullValueField = value; AdditionalData?.Remove("field"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
         private string _explicitNullValueField = default!;
 #endif
-        /// <summary>The comparison operator for the condition</summary>
+        /// <summary>The comparison operator for the condition. Omitted or `null` when creating or updating the field defaults to `is`. Responses always return a string</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Operator { get => _explicitNullValueOperator; set { _explicitNullValueOperator = value; AdditionalData?.Remove("operator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operator"); else _explicitNullProperties?.Remove("operator"); } }
@@ -48,7 +48,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string Operator { get => _explicitNullValueOperator; set { _explicitNullValueOperator = value; AdditionalData?.Remove("operator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operator"); else _explicitNullProperties?.Remove("operator"); } }
         private string _explicitNullValueOperator = default!;
 #endif
-        /// <summary>The value or values to compare against. Accepts a string, an array of strings, or `null`.Intentionally left untyped: OpenAPI 3.0.3 cannot express a `string | array | null` union(there is no `type: &quot;null&quot;`, and `nullable` requires a sibling `type`), so any narrower schemawould wrongly reject one of the three valid forms. The permitted set is documented here ratherthan enforced by the schema.</summary>
+        /// <summary>The value or values to compare against. On create and update requests this accepts a string, an array of strings, or `null`.For checkbox field conditions, responses return a boolean (`true` or `false`) instead of a string.Intentionally left untyped: OpenAPI 3.0.3 cannot express a `string | boolean | array | null` union(there is no `type: &quot;null&quot;`, and `nullable` requires a sibling `type`), so any narrower schemawould wrongly reject one of the valid forms. The permitted set is documented here ratherthan enforced by the schema.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
@@ -57,6 +57,14 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #else
         public UntypedNode Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
         private UntypedNode _explicitNullValueValue = default!;
+#endif
+        /// <summary>The Zendesk Resource Name (ZRN) of the referenced field. Returned only when the response requests the ZRN sideload; not accepted on create or update</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Zrn { get; private set; }
+#nullable restore
+#else
+        public string Zrn { get; private set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Zendesk.OpenApiClient.Models.TicketFieldRelationshipFilterCondition"/> and sets the default values.
@@ -81,11 +89,12 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "field", n => { Field = n.GetStringValue(); } },
                 { "operator", n => { Operator = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "zrn", n => { Zrn = n.GetStringValue(); } },
             };
         }
         /// <summary>

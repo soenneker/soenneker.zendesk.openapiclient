@@ -18,12 +18,64 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("agent_access") is null) { _explicitNullValueAgentAccess = default!; _explicitNullProperties?.Remove("agent_access"); }
+            else if (parseNode.GetChildNode("agent_access") is { } nullNodeAgentAccess && nullNodeAgentAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentAccess = null;
+            if (parseNode.GetChildNode("build") is null) { _explicitNullValueBuild = default!; _explicitNullProperties?.Remove("build"); }
+            else if (parseNode.GetChildNode("build") is { } nullNodeBuild && nullNodeBuild.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Build = null;
+            if (parseNode.GetChildNode("launch") is null) { _explicitNullValueLaunch = default!; _explicitNullProperties?.Remove("launch"); }
+            else if (parseNode.GetChildNode("launch") is { } nullNodeLaunch && nullNodeLaunch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Launch = null;
+            if (parseNode.GetChildNode("optimize") is null) { _explicitNullValueOptimize = default!; _explicitNullProperties?.Remove("optimize"); }
+            else if (parseNode.GetChildNode("optimize") is { } nullNodeOptimize && nullNodeOptimize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Optimize = null;
             if (parseNode.GetChildNode("role") is null) { _explicitNullValueRole = default!; _explicitNullProperties?.Remove("role"); }
             else if (parseNode.GetChildNode("role") is { } nullNodeRole && nullNodeRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Role = null;
+            if (parseNode.GetChildNode("selected_agent_ids") is null) { _explicitNullValueSelectedAgentIds = default!; _explicitNullProperties?.Remove("selected_agent_ids"); }
+            else if (parseNode.GetChildNode("selected_agent_ids") is { } nullNodeSelectedAgentIds && nullNodeSelectedAgentIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SelectedAgentIds = null;
+            if (parseNode.GetChildNode("test") is null) { _explicitNullValueTest = default!; _explicitNullProperties?.Remove("test"); }
+            else if (parseNode.GetChildNode("test") is { } nullNodeTest && nullNodeTest.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Test = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Which AI agents the role&apos;s AI agent capabilities apply to. Allowed values: &quot;all&quot;, &quot;selected-agents&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AgentAccess { get => _explicitNullValueAgentAccess; set { _explicitNullValueAgentAccess = value; AdditionalData?.Remove("agent_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_access"); else _explicitNullProperties?.Remove("agent_access"); } }
+        private string? _explicitNullValueAgentAccess = default!;
+#nullable restore
+#else
+        public string AgentAccess { get => _explicitNullValueAgentAccess; set { _explicitNullValueAgentAccess = value; AdditionalData?.Remove("agent_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_access"); else _explicitNullProperties?.Remove("agent_access"); } }
+        private string _explicitNullValueAgentAccess = default!;
+#endif
+        /// <summary>The level of access to building AI agents (knowledge sources, procedures, guidance, tools, personalization and audiences). Allowed values: &quot;none&quot;, &quot;full&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Build { get => _explicitNullValueBuild; set { _explicitNullValueBuild = value; AdditionalData?.Remove("build"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("build"); else _explicitNullProperties?.Remove("build"); } }
+        private string? _explicitNullValueBuild = default!;
+#nullable restore
+#else
+        public string Build { get => _explicitNullValueBuild; set { _explicitNullValueBuild = value; AdditionalData?.Remove("build"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("build"); else _explicitNullProperties?.Remove("build"); } }
+        private string _explicitNullValueBuild = default!;
+#endif
+        /// <summary>The level of access to launching AI agents (channels and platform integrations). Allowed values: &quot;none&quot;, &quot;full&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Launch { get => _explicitNullValueLaunch; set { _explicitNullValueLaunch = value; AdditionalData?.Remove("launch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launch"); else _explicitNullProperties?.Remove("launch"); } }
+        private string? _explicitNullValueLaunch = default!;
+#nullable restore
+#else
+        public string Launch { get => _explicitNullValueLaunch; set { _explicitNullValueLaunch = value; AdditionalData?.Remove("launch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launch"); else _explicitNullProperties?.Remove("launch"); } }
+        private string _explicitNullValueLaunch = default!;
+#endif
+        /// <summary>The level of access to AI agent optimization (agent overview, recommendations, performance, topics and conversation logs). Allowed values: &quot;none&quot;, &quot;full&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Optimize { get => _explicitNullValueOptimize; set { _explicitNullValueOptimize = value; AdditionalData?.Remove("optimize"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("optimize"); else _explicitNullProperties?.Remove("optimize"); } }
+        private string? _explicitNullValueOptimize = default!;
+#nullable restore
+#else
+        public string Optimize { get => _explicitNullValueOptimize; set { _explicitNullValueOptimize = value; AdditionalData?.Remove("optimize"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("optimize"); else _explicitNullProperties?.Remove("optimize"); } }
+        private string _explicitNullValueOptimize = default!;
+#endif
         /// <summary>The AI agents role granted to the agent. Allowed values: &quot;none&quot;, &quot;user&quot;, &quot;editor&quot;, &quot;full&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,6 +85,26 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #else
         public string Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private string _explicitNullValueRole = default!;
+#endif
+        /// <summary>The ids of the AI agents the role&apos;s capabilities apply to. Used when `agent_access` is &quot;selected-agents&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? SelectedAgentIds { get => _explicitNullValueSelectedAgentIds; set { _explicitNullValueSelectedAgentIds = value; AdditionalData?.Remove("selected_agent_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selected_agent_ids"); else _explicitNullProperties?.Remove("selected_agent_ids"); } }
+        private List<int?>? _explicitNullValueSelectedAgentIds = default!;
+#nullable restore
+#else
+        public List<int?> SelectedAgentIds { get => _explicitNullValueSelectedAgentIds; set { _explicitNullValueSelectedAgentIds = value; AdditionalData?.Remove("selected_agent_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selected_agent_ids"); else _explicitNullProperties?.Remove("selected_agent_ids"); } }
+        private List<int?> _explicitNullValueSelectedAgentIds = default!;
+#endif
+        /// <summary>The level of access to testing AI agents (evaluations and experiments). Allowed values: &quot;none&quot;, &quot;full&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Test { get => _explicitNullValueTest; set { _explicitNullValueTest = value; AdditionalData?.Remove("test"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("test"); else _explicitNullProperties?.Remove("test"); } }
+        private string? _explicitNullValueTest = default!;
+#nullable restore
+#else
+        public string Test { get => _explicitNullValueTest; set { _explicitNullValueTest = value; AdditionalData?.Remove("test"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("test"); else _explicitNullProperties?.Remove("test"); } }
+        private string _explicitNullValueTest = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Zendesk.OpenApiClient.Models.CustomRoleConfigurationObjectAiAgents"/> and sets the default values.
@@ -57,9 +129,15 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "agent_access", n => { AgentAccess = n.GetStringValue(); } },
+                { "build", n => { Build = n.GetStringValue(); } },
+                { "launch", n => { Launch = n.GetStringValue(); } },
+                { "optimize", n => { Optimize = n.GetStringValue(); } },
                 { "role", n => { Role = n.GetStringValue(); } },
+                { "selected_agent_ids", n => { SelectedAgentIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "test", n => { Test = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -69,7 +147,13 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("agent_access", AgentAccess);
+            writer.WriteStringValue("build", Build);
+            writer.WriteStringValue("launch", Launch);
+            writer.WriteStringValue("optimize", Optimize);
             writer.WriteStringValue("role", Role);
+            writer.WriteCollectionOfPrimitiveValues<int?>("selected_agent_ids", SelectedAgentIds);
+            writer.WriteStringValue("test", Test);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

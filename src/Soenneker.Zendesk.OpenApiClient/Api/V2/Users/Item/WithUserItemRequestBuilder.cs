@@ -11,6 +11,7 @@ using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Group_memberships;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Groups;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Identities;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Merge;
+using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Migration_eligibility;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Move_references;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Organization_memberships;
 using Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Organization_subscriptions;
@@ -76,6 +77,11 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Merge.MergeRequestBuilder Merge
         {
             get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Merge.MergeRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The migration_eligibility property</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Migration_eligibility.Migration_eligibilityRequestBuilder Migration_eligibility
+        {
+            get => new global::Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Migration_eligibility.Migration_eligibilityRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The move_references property</summary>
         public global::Soenneker.Zendesk.OpenApiClient.Api.V2.Users.Item.Move_references.Move_referencesRequestBuilder Move_references

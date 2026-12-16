@@ -41,7 +41,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Fields
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FieldsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/fields{?include_standard_fields*}", pathParameters)
+        public FieldsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/fields{?include_permissions*,include_standard_fields*}", pathParameters)
         {
         }
         /// <summary>
@@ -49,7 +49,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Fields
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FieldsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/fields{?include_standard_fields*}", rawUrl)
+        public FieldsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/custom_objects/{customObjectKey}/fields{?include_permissions*,include_standard_fields*}", rawUrl)
         {
         }
         /// <summary>
@@ -146,6 +146,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Api.V2.Custom_objects.Item.Fields
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FieldsRequestBuilderGetQueryParameters 
         {
+            /// <summary>If true, each field in the response includes its `permissions` object. Only honored for admins; ignoredotherwise</summary>
+            [QueryParameter("include_permissions")]
+            public bool? IncludePermissions { get; set; }
             /// <summary>Include standard fields if true. Exclude them if false</summary>
             [QueryParameter("include_standard_fields")]
             public bool? IncludeStandardFields { get; set; }

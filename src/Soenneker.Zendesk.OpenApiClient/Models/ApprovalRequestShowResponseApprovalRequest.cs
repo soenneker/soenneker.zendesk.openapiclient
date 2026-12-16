@@ -79,6 +79,14 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestAssigneeUser AssigneeUser { get => _explicitNullValueAssigneeUser; set { _explicitNullValueAssigneeUser = value; AdditionalData?.Remove("assignee_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignee_user"); else _explicitNullProperties?.Remove("assignee_user"); } }
         private global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestAssigneeUser _explicitNullValueAssigneeUser = default!;
 #endif
+        /// <summary>Files attached to this approval request, most recent last. Present when the account has the approvals attachments feature enabled</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestAttachmentObject>? Attachments { get; private set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestAttachmentObject> Attachments { get; private set; }
+#endif
         /// <summary>List of clarification messages exchanged on this approval request. Present when the account has the clarification flow feature enabled</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -200,11 +208,12 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "approval_workflow_instance_id", n => { ApprovalWorkflowInstanceId = n.GetStringValue(); } },
                 { "assignee_group", n => { AssigneeGroup = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestAssigneeGroup>(global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestAssigneeGroup.CreateFromDiscriminatorValue); } },
                 { "assignee_user", n => { AssigneeUser = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestAssigneeUser>(global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestAssigneeUser.CreateFromDiscriminatorValue); } },
+                { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestAttachmentObject>(global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestAttachmentObject.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "clarification_flow_messages", n => { ClarificationFlowMessages = n.GetCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestClarificationFlowMessagesItem>(global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestClarificationFlowMessagesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by_user", n => { CreatedByUser = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestCreatedByUser>(global::Soenneker.Zendesk.OpenApiClient.Models.ApprovalRequestShowResponseApprovalRequestCreatedByUser.CreateFromDiscriminatorValue); } },

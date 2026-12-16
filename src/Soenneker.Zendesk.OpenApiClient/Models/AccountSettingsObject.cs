@@ -59,6 +59,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("metrics") is { } nullNodeMetrics && nullNodeMetrics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metrics = null;
             if (parseNode.GetChildNode("onboarding") is null) { _explicitNullValueOnboarding = default!; _explicitNullProperties?.Remove("onboarding"); }
             else if (parseNode.GetChildNode("onboarding") is { } nullNodeOnboarding && nullNodeOnboarding.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Onboarding = null;
+            if (parseNode.GetChildNode("organizations") is null) { _explicitNullValueOrganizations = default!; _explicitNullProperties?.Remove("organizations"); }
+            else if (parseNode.GetChildNode("organizations") is { } nullNodeOrganizations && nullNodeOrganizations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Organizations = null;
             if (parseNode.GetChildNode("routing") is null) { _explicitNullValueRouting = default!; _explicitNullProperties?.Remove("routing"); }
             else if (parseNode.GetChildNode("routing") is { } nullNodeRouting && nullNodeRouting.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Routing = null;
             if (parseNode.GetChildNode("rule") is null) { _explicitNullValueRule = default!; _explicitNullProperties?.Remove("rule"); }
@@ -291,6 +293,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOnboardingObject Onboarding { get => _explicitNullValueOnboarding; set { _explicitNullValueOnboarding = value; AdditionalData?.Remove("onboarding"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("onboarding"); else _explicitNullProperties?.Remove("onboarding"); } }
         private global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOnboardingObject _explicitNullValueOnboarding = default!;
 #endif
+        /// <summary>Saved organization settings grouped with their read-only eligibility. See [Organizations](#organizations).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOrganizationsObject? Organizations { get => _explicitNullValueOrganizations; set { _explicitNullValueOrganizations = value; AdditionalData?.Remove("organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizations"); else _explicitNullProperties?.Remove("organizations"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOrganizationsObject? _explicitNullValueOrganizations = default!;
+#nullable restore
+#else
+        public global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOrganizationsObject Organizations { get => _explicitNullValueOrganizations; set { _explicitNullValueOrganizations = value; AdditionalData?.Remove("organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizations"); else _explicitNullProperties?.Remove("organizations"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOrganizationsObject _explicitNullValueOrganizations = default!;
+#endif
         /// <summary>Configuration for routing. See [Routing](#routing)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -404,7 +416,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(31)
             {
                 { "active_features", n => { ActiveFeatures = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsActiveFeaturesObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsActiveFeaturesObject.CreateFromDiscriminatorValue); } },
                 { "agents", n => { Agents = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsAgentObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsAgentObject.CreateFromDiscriminatorValue); } },
@@ -427,6 +439,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
                 { "messaging_inactivity", n => { MessagingInactivity = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsMessageInactivityObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsMessageInactivityObject.CreateFromDiscriminatorValue); } },
                 { "metrics", n => { Metrics = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsMetricsObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsMetricsObject.CreateFromDiscriminatorValue); } },
                 { "onboarding", n => { Onboarding = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOnboardingObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOnboardingObject.CreateFromDiscriminatorValue); } },
+                { "organizations", n => { Organizations = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOrganizationsObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOrganizationsObject.CreateFromDiscriminatorValue); } },
                 { "routing", n => { Routing = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsRoutingObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsRoutingObject.CreateFromDiscriminatorValue); } },
                 { "rule", n => { Rule = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsRuleObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsRuleObject.CreateFromDiscriminatorValue); } },
                 { "side_conversations", n => { SideConversations = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsSideConversationsObject>(global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsSideConversationsObject.CreateFromDiscriminatorValue); } },
@@ -466,6 +479,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsMessageInactivityObject>("messaging_inactivity", MessagingInactivity);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsMetricsObject>("metrics", Metrics);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOnboardingObject>("onboarding", Onboarding);
+            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsOrganizationsObject>("organizations", Organizations);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsRoutingObject>("routing", Routing);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsRuleObject>("rule", Rule);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.AccountSettingsSideConversationsObject>("side_conversations", SideConversations);

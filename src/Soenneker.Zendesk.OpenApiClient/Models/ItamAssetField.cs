@@ -25,6 +25,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("key") is null) { _explicitNullValueKey = default!; _explicitNullProperties?.Remove("key"); }
             else if (parseNode.GetChildNode("key") is { } nullNodeKey && nullNodeKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Key = null;
+            if (parseNode.GetChildNode("permissions") is null) { _explicitNullValuePermissions = default!; _explicitNullProperties?.Remove("permissions"); }
+            else if (parseNode.GetChildNode("permissions") is { } nullNodePermissions && nullNodePermissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Permissions = null;
             if (parseNode.GetChildNode("position") is null) { _explicitNullValuePosition = default!; _explicitNullProperties?.Remove("position"); }
             else if (parseNode.GetChildNode("position") is { } nullNodePosition && nullNodePosition.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Position = null;
             if (parseNode.GetChildNode("properties") is null) { _explicitNullValueProperties = default!; _explicitNullProperties?.Remove("properties"); }
@@ -54,6 +56,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         private bool? _explicitNullValueActive = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the current user can update the field&apos;s values, based on the field&apos;s `permissions`</summary>
+        public bool? CanUpdate { get; private set; }
         /// <summary>The time the field was created</summary>
         public DateTimeOffset? CreatedAt { get; private set; }
         /// <summary>Required and presented for a custom field of type &quot;dropdown&quot;. Each option is represented by an object with a `name` and `value` property</summary>
@@ -87,6 +91,16 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #else
         public string Key { get => _explicitNullValueKey; set { _explicitNullValueKey = value; AdditionalData?.Remove("key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key"); else _explicitNullProperties?.Remove("key"); } }
         private string _explicitNullValueKey = default!;
+#endif
+        /// <summary>Which roles can read and update the field&apos;s values. Accepted on create. Returned to admins by the Show, Create,and Update Custom Object Field endpoints, and by List Custom Object Fields when `include_permissions` is true.A field that isn&apos;t restricted returns `restrict_access_by_role: false` and an empty `roles` list</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldAllOf2Permissions? Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldAllOf2Permissions? _explicitNullValuePermissions = default!;
+#nullable restore
+#else
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldAllOf2Permissions Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldAllOf2Permissions _explicitNullValuePermissions = default!;
 #endif
         /// <summary>Ordering of the field relative to other fields</summary>
         public int? Position { get => _explicitNullValuePosition; set { _explicitNullValuePosition = value; AdditionalData?.Remove("position"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("position"); else _explicitNullProperties?.Remove("position"); } }
@@ -133,15 +147,15 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string RegexpForValidation { get => _explicitNullValueRegexpForValidation; set { _explicitNullValueRegexpForValidation = value; AdditionalData?.Remove("regexp_for_validation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regexp_for_validation"); else _explicitNullProperties?.Remove("regexp_for_validation"); } }
         private string _explicitNullValueRegexpForValidation = default!;
 #endif
-        /// <summary>A filter definition that allows your autocomplete to filter down results</summary>
+        /// <summary>A filter definition that allows your autocomplete to filter down results. Present for lookup fields only, and only when a filter is configured on the field</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Zendesk.OpenApiClient.Models.ItamAssetFieldRelationshipFilter? RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.ItamAssetFieldRelationshipFilter? _explicitNullValueRelationshipFilter = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter? RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter? _explicitNullValueRelationshipFilter = default!;
 #nullable restore
 #else
-        public global::Soenneker.Zendesk.OpenApiClient.Models.ItamAssetFieldRelationshipFilter RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
-        private global::Soenneker.Zendesk.OpenApiClient.Models.ItamAssetFieldRelationshipFilter _explicitNullValueRelationshipFilter = default!;
+        public global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter RelationshipFilter { get => _explicitNullValueRelationshipFilter; set { _explicitNullValueRelationshipFilter = value; AdditionalData?.Remove("relationship_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relationship_filter"); else _explicitNullProperties?.Remove("relationship_filter"); } }
+        private global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter _explicitNullValueRelationshipFilter = default!;
 #endif
         /// <summary>A representation of what type of object the field references. For lookup fields, options are &quot;zen:user&quot;, &quot;zen:organization&quot;, &quot;zen:ticket&quot;, &quot;zen:article&quot;, &quot;zen:brand&quot;, and &quot;zen:custom_object:{key}&quot; where key is a custom object key. For example &quot;zen:custom_object:apartment&quot;. For parent fields, valid options are &quot;zen:user&quot;, &quot;zen:organization&quot;, &quot;zen:ticket&quot;, and &quot;zen:custom_object:{key}&quot;. Cannot be changed after creation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -221,21 +235,23 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
+                { "can_update", n => { CanUpdate = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "custom_field_options", n => { CustomFieldOptions = n.GetCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldOptionObject>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldOptionObject.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
+                { "permissions", n => { Permissions = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldAllOf2Permissions>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldAllOf2Permissions.CreateFromDiscriminatorValue); } },
                 { "position", n => { Position = n.GetIntValue(); } },
                 { "properties", n => { Properties = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldPropertiesObject>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldPropertiesObject.CreateFromDiscriminatorValue); } },
                 { "raw_description", n => { RawDescription = n.GetStringValue(); } },
                 { "raw_title", n => { RawTitle = n.GetStringValue(); } },
                 { "readonly", n => { Readonly = n.GetBoolValue(); } },
                 { "regexp_for_validation", n => { RegexpForValidation = n.GetStringValue(); } },
-                { "relationship_filter", n => { RelationshipFilter = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.ItamAssetFieldRelationshipFilter>(global::Soenneker.Zendesk.OpenApiClient.Models.ItamAssetFieldRelationshipFilter.CreateFromDiscriminatorValue); } },
+                { "relationship_filter", n => { RelationshipFilter = n.GetObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter>(global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter.CreateFromDiscriminatorValue); } },
                 { "relationship_target_type", n => { RelationshipTargetType = n.GetStringValue(); } },
                 { "required", n => { Required = n.GetBoolValue(); } },
                 { "system", n => { System = n.GetBoolValue(); } },
@@ -257,12 +273,13 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldOptionObject>("custom_field_options", CustomFieldOptions);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("key", Key);
+            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldAllOf2Permissions>("permissions", Permissions);
             writer.WriteIntValue("position", Position);
             writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomObjectFieldPropertiesObject>("properties", Properties);
             writer.WriteStringValue("raw_description", RawDescription);
             writer.WriteStringValue("raw_title", RawTitle);
             writer.WriteStringValue("regexp_for_validation", RegexpForValidation);
-            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.ItamAssetFieldRelationshipFilter>("relationship_filter", RelationshipFilter);
+            writer.WriteObjectValue<global::Soenneker.Zendesk.OpenApiClient.Models.CustomFieldObjectRelationshipFilter>("relationship_filter", RelationshipFilter);
             writer.WriteStringValue("relationship_target_type", RelationshipTargetType);
             writer.WriteBoolValue("required", Required);
             writer.WriteStringValue("tag", Tag);

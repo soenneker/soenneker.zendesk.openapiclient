@@ -45,7 +45,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #else
         public string Id { get; private set; }
 #endif
-        /// <summary>Whether the task list is required. If true, the ticket can&apos;t be solved until all tasks are completed.</summary>
+        /// <summary>Whether the task list is required. If true, the ticket can&apos;t be solved until all tasks are completed. Required task lists that are marked as Won&apos;t do don&apos;t block the ticket from being solved.</summary>
         public bool? IsRequired { get; private set; }
         /// <summary>The name of the task list. Required when creating a custom task list (without a template).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -57,6 +57,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>The status of the task list</summary>
+        public global::Soenneker.Zendesk.OpenApiClient.Models.TaskListObjectStatus? Status { get; private set; }
         /// <summary>The number of tasks in the task list</summary>
         public int? TaskCount { get; private set; }
         /// <summary>The id of the task list template used to create the task list. The value is `null` for custom task lists. You can specify this property only when creating a task list</summary>
@@ -77,6 +79,18 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 #endif
         /// <summary>The time the task list was last updated</summary>
         public DateTimeOffset? UpdatedAt { get; private set; }
+        /// <summary>Indicates that the task list is marked as Won&apos;t do. Returned only when `status` is `wont_do`</summary>
+        public bool? WontDo { get; private set; }
+        /// <summary>The time the task list was marked as Won&apos;t do. Returned only when `status` is `wont_do`</summary>
+        public DateTimeOffset? WontDoAt { get; private set; }
+        /// <summary>The reason the task list was marked as Won&apos;t do. Returned only when `status` is `wont_do`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WontDoReason { get; private set; }
+#nullable restore
+#else
+        public string WontDoReason { get; private set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Zendesk.OpenApiClient.Models.TaskListObject"/> and sets the default values.
         /// </summary>
@@ -100,17 +114,21 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "is_required", n => { IsRequired = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Soenneker.Zendesk.OpenApiClient.Models.TaskListObjectStatus>(); } },
                 { "task_count", n => { TaskCount = n.GetIntValue(); } },
                 { "task_list_template_id", n => { TaskListTemplateId = n.GetStringValue(); } },
                 { "ticket_id", n => { TicketId = n.GetStringValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
+                { "wont_do", n => { WontDo = n.GetBoolValue(); } },
+                { "wont_do_at", n => { WontDoAt = n.GetDateTimeOffsetValue(); } },
+                { "wont_do_reason", n => { WontDoReason = n.GetStringValue(); } },
             };
         }
         /// <summary>
