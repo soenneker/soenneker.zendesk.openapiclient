@@ -29686,7 +29686,7 @@
             }
           },
           {
-            "$ref": "#/components/parameters/CursorPaginationPage"
+            "$ref": "#/components/parameters/DualPaginationPage"
           }
         ],
         "responses": {
@@ -58423,6 +58423,28 @@
             "items": {
               "$ref": "#/components/schemas/TicketCommentObject"
             }
+          },
+          "count": {
+            "type": "integer",
+            "description": "the total record count"
+          },
+          "next_page": {
+            "type": "string",
+            "description": "the URL of the next page",
+            "nullable": true,
+            "x-client-original-format": "uri"
+          },
+          "previous_page": {
+            "type": "string",
+            "description": "the URL of the previous page",
+            "nullable": true,
+            "x-client-original-format": "uri"
+          },
+          "links": {
+            "$ref": "#/components/schemas/CursorPaginationMetaLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CursorPaginationMetaMeta"
           }
         }
       },
@@ -65252,7 +65274,7 @@
         "properties": {
           "brand_user_separation_scope_query_default": {
             "type": "string",
-            "description": "Silently dropped without effect unless the account has\n\u0060has_brand_user_separation_scope_query_param?\u0060\n(\u0060settings_controller_support.rb\u0060).\n"
+            "description": "Ignored unless the account is eligible for Full Separation EAP\n(\u0060has_brand_user_separation_eap?\u0060 in \u0060settings_controller_support.rb\u0060).\n"
           },
           "default_brand_id": {
             "type": "integer",
@@ -65851,6 +65873,9 @@
             "type": "boolean"
           },
           "agent_ticket_deletion": {
+            "type": "boolean"
+          },
+          "allow_group_agents_as_followers_via_email_ccs": {
             "type": "boolean"
           },
           "allow_group_reset": {
@@ -112932,7 +112957,7 @@
       "properties": {
         "brand_user_separation_scope_query_default": {
           "type": "string",
-          "description": "Silently dropped without effect unless the account has\n\u0060has_brand_user_separation_scope_query_param?\u0060\n(\u0060settings_controller_support.rb\u0060).\n"
+          "description": "Ignored unless the account is eligible for Full Separation EAP\n(\u0060has_brand_user_separation_eap?\u0060 in \u0060settings_controller_support.rb\u0060).\n"
         },
         "default_brand_id": {
           "type": "integer",
@@ -113552,6 +113577,9 @@
           "type": "boolean"
         },
         "agent_ticket_deletion": {
+          "type": "boolean"
+        },
+        "allow_group_agents_as_followers_via_email_ccs": {
           "type": "boolean"
         },
         "allow_group_reset": {
@@ -121258,6 +121286,17 @@
         }
       ],
       "description": "The value to compare the subject against. Any subject accepts either a string or an array of strings. For most\nsubjects a scalar is wrapped into a one-element array, so the two are stored identically. Some subjects normalize\nthe value first, using the string form of what was sent, so for those a scalar and a one-element array need not\nproduce the same stored condition: booleans are stringified, date strings are converted to hours elapsed since\nthe date, custom field option values are resolved to option ids, and a subject whose name ends in \u0060tags\u0060 has its\ntags normalized and joined into a single space-separated string, which is then wrapped in a one-element array\n"
+    },
+    "TicketCommentsResponseAllOf1": {
+      "type": "object",
+      "properties": {
+        "comments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/TicketCommentObject"
+          }
+        }
+      }
     },
     "TicketCreateVoicemailTicketInputAllOf2": {
       "type": "object",

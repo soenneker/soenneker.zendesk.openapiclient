@@ -33,7 +33,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Silently dropped without effect unless the account has`has_brand_user_separation_scope_query_param?`(`settings_controller_support.rb`).</summary>
+        /// <summary>Ignored unless the account is eligible for Full Separation EAP(`has_brand_user_separation_eap?` in `settings_controller_support.rb`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BrandUserSeparationScopeQueryDefault { get => _explicitNullValueBrandUserSeparationScopeQueryDefault; set { _explicitNullValueBrandUserSeparationScopeQueryDefault = value; AdditionalData?.Remove("brand_user_separation_scope_query_default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("brand_user_separation_scope_query_default"); else _explicitNullProperties?.Remove("brand_user_separation_scope_query_default"); } }

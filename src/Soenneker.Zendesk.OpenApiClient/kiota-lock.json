@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "F6DD184C9DD93F4F6DACB8820837017997ABFC21E06972FF5FC09426937A48BF6F52CE301719BEB281212079D73981C18C7C6E74A6DDD6FE6C762FB3AAE3BF4D",
+  "descriptionHash": "0BB22DF1458D4CADBE7B6D6E593CC630D6464B58F84B8800C015B5E81B34CACD17FF9A70D6D56451002EB384560B1B2480AF1A7403E7F4EBBA6D11296AFF33F8",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "ZendeskOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Zendesk.OpenApiClient",

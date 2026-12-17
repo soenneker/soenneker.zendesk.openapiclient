@@ -28,6 +28,8 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent_invitation_enabled") is { } nullNodeAgentInvitationEnabled && nullNodeAgentInvitationEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentInvitationEnabled = null;
             if (parseNode.GetChildNode("agent_ticket_deletion") is null) { _explicitNullValueAgentTicketDeletion = default!; _explicitNullProperties?.Remove("agent_ticket_deletion"); }
             else if (parseNode.GetChildNode("agent_ticket_deletion") is { } nullNodeAgentTicketDeletion && nullNodeAgentTicketDeletion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentTicketDeletion = null;
+            if (parseNode.GetChildNode("allow_group_agents_as_followers_via_email_ccs") is null) { _explicitNullValueAllowGroupAgentsAsFollowersViaEmailCcs = default!; _explicitNullProperties?.Remove("allow_group_agents_as_followers_via_email_ccs"); }
+            else if (parseNode.GetChildNode("allow_group_agents_as_followers_via_email_ccs") is { } nullNodeAllowGroupAgentsAsFollowersViaEmailCcs && nullNodeAllowGroupAgentsAsFollowersViaEmailCcs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowGroupAgentsAsFollowersViaEmailCcs = null;
             if (parseNode.GetChildNode("allow_group_reset") is null) { _explicitNullValueAllowGroupReset = default!; _explicitNullProperties?.Remove("allow_group_reset"); }
             else if (parseNode.GetChildNode("allow_group_reset") is { } nullNodeAllowGroupReset && nullNodeAllowGroupReset.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowGroupReset = null;
             if (parseNode.GetChildNode("app_shortcuts_context_panel_enabled") is null) { _explicitNullValueAppShortcutsContextPanelEnabled = default!; _explicitNullProperties?.Remove("app_shortcuts_context_panel_enabled"); }
@@ -177,6 +179,9 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <summary>The agent_ticket_deletion property</summary>
         public bool? AgentTicketDeletion { get => _explicitNullValueAgentTicketDeletion; set { _explicitNullValueAgentTicketDeletion = value; AdditionalData?.Remove("agent_ticket_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_ticket_deletion"); else _explicitNullProperties?.Remove("agent_ticket_deletion"); } }
         private bool? _explicitNullValueAgentTicketDeletion = default!;
+        /// <summary>The allow_group_agents_as_followers_via_email_ccs property</summary>
+        public bool? AllowGroupAgentsAsFollowersViaEmailCcs { get => _explicitNullValueAllowGroupAgentsAsFollowersViaEmailCcs; set { _explicitNullValueAllowGroupAgentsAsFollowersViaEmailCcs = value; AdditionalData?.Remove("allow_group_agents_as_followers_via_email_ccs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_group_agents_as_followers_via_email_ccs"); else _explicitNullProperties?.Remove("allow_group_agents_as_followers_via_email_ccs"); } }
+        private bool? _explicitNullValueAllowGroupAgentsAsFollowersViaEmailCcs = default!;
         /// <summary>The allow_group_reset property</summary>
         public bool? AllowGroupReset { get => _explicitNullValueAllowGroupReset; set { _explicitNullValueAllowGroupReset = value; AdditionalData?.Remove("allow_group_reset"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_group_reset"); else _explicitNullProperties?.Remove("allow_group_reset"); } }
         private bool? _explicitNullValueAllowGroupReset = default!;
@@ -486,13 +491,14 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(70)
+            return new Dictionary<string, Action<IParseNode>>(71)
             {
                 { "accepted_new_collaboration_tos", n => { AcceptedNewCollaborationTos = n.GetBoolValue(); } },
                 { "agent_can_change_requester", n => { AgentCanChangeRequester = n.GetBoolValue(); } },
                 { "agent_email_ccs_become_followers", n => { AgentEmailCcsBecomeFollowers = n.GetBoolValue(); } },
                 { "agent_invitation_enabled", n => { AgentInvitationEnabled = n.GetBoolValue(); } },
                 { "agent_ticket_deletion", n => { AgentTicketDeletion = n.GetBoolValue(); } },
+                { "allow_group_agents_as_followers_via_email_ccs", n => { AllowGroupAgentsAsFollowersViaEmailCcs = n.GetBoolValue(); } },
                 { "allow_group_reset", n => { AllowGroupReset = n.GetBoolValue(); } },
                 { "app_shortcuts_context_panel_enabled", n => { AppShortcutsContextPanelEnabled = n.GetBoolValue(); } },
                 { "assign_tickets_upon_solve", n => { AssignTicketsUponSolve = n.GetBoolValue(); } },
@@ -572,6 +578,7 @@ namespace Soenneker.Zendesk.OpenApiClient.Models
             writer.WriteBoolValue("agent_email_ccs_become_followers", AgentEmailCcsBecomeFollowers);
             writer.WriteBoolValue("agent_invitation_enabled", AgentInvitationEnabled);
             writer.WriteBoolValue("agent_ticket_deletion", AgentTicketDeletion);
+            writer.WriteBoolValue("allow_group_agents_as_followers_via_email_ccs", AllowGroupAgentsAsFollowersViaEmailCcs);
             writer.WriteBoolValue("allow_group_reset", AllowGroupReset);
             writer.WriteBoolValue("app_shortcuts_context_panel_enabled", AppShortcutsContextPanelEnabled);
             writer.WriteBoolValue("assign_tickets_upon_solve", AssignTicketsUponSolve);

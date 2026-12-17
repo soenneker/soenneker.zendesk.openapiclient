@@ -22280,7 +22280,7 @@ paths:
             enum:
               - created_at
               - -created_at
-        - $ref: '#/components/parameters/CursorPaginationPage'
+        - $ref: '#/components/parameters/DualPaginationPage'
       responses:
         "200":
           description: Success response
@@ -31921,9 +31921,8 @@ components:
         brand_user_separation_scope_query_default:
           type: string
           description: |
-            Silently dropped without effect unless the account has
-            `has_brand_user_separation_scope_query_param?`
-            (`settings_controller_support.rb`).
+            Ignored unless the account is eligible for Full Separation EAP
+            (`has_brand_user_separation_eap?` in `settings_controller_support.rb`).
         default_brand_id:
           type: integer
           format: int64
@@ -33762,6 +33761,8 @@ components:
         agent_invitation_enabled:
           type: boolean
         agent_ticket_deletion:
+          type: boolean
+        allow_group_agents_as_followers_via_email_ccs:
           type: boolean
         allow_group_reset:
           type: boolean
@@ -55680,11 +55681,15 @@ components:
               type: integer
     TicketCommentsResponse:
       type: object
-      properties:
-        comments:
-          type: array
-          items:
-            $ref: '#/components/schemas/TicketCommentObject'
+      allOf:
+        - type: object
+          properties:
+            comments:
+              type: array
+              items:
+                $ref: '#/components/schemas/TicketCommentObject'
+        - $ref: '#/components/schemas/OffsetPaginationObject'
+        - $ref: '#/components/schemas/CursorPaginationMeta'
     TicketContentPin:
       type: object
       properties:
